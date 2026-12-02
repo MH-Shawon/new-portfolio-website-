@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Md. Mohsin Hossain — Full-Stack Developer building intuitive, reliable and scalable web applications with React, Next.js, TypeScript, Node.js and PostgreSQL." />
+<link rel="icon" href="data:," />
+<title>Md Mohsin Hossain — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';</script>
+<style>
+:root{
+  /* TwistedMock-inspired palette: pale icy blue-grey ground, deep slate
+     ink, teal-to-blue accent, white cards with soft diffuse shadows. */
+  --bg:#EAF0F4; --surface:#FFFFFF; --soft:#EEF3F6; --soft2:#DDE7ED;
+  --ink:#15242F; --ink2:#3D5263; --muted:#61798A; --faint:#93A7B5;
+  --line:#D7E1E8; --dash:#C2D2DD;
+  --teal:#0E7FA8; --accent1:#17A8D8; --accent2:#2E7FC2;
+  --shadow:0 18px 42px rgba(31,58,78,.09); --shadow-sm:0 8px 22px rgba(31,58,78,.07);
+  --green:#177245; --green-bg:#E7F8EE;
+  --amber:#9A6A12; --amber-bg:#FEF3C7;
+  --rose:#C81E1E; --rose-bg:#FDE8E8;
+  --gh0:#E3EBEF; --gh1:#9BE9A8; --gh2:#40C463; --gh3:#30A14E; --gh4:#216E39;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0C141B; --surface:#121E28; --soft:#182635; --soft2:#22364A;
+  --ink:#EAF2F7; --ink2:#BCCEDA; --muted:#8CA2B2; --faint:#5F7688;
+  --line:#21313F; --dash:#2C4356;
+  --shadow:0 18px 42px rgba(0,0,0,.38); --shadow-sm:0 8px 22px rgba(0,0,0,.3);
+  --green:#5FBF85; --green-bg:#17301F;
+  --amber:#D9A94A; --amber-bg:#33290F;
+  --rose:#F08A8A; --rose-bg:#3A1D1D;
+  --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C141B; --surface:#121E28; --soft:#182635; --soft2:#22364A;
+    --ink:#EAF2F7; --ink2:#BCCEDA; --muted:#8CA2B2; --faint:#5F7688;
+    --line:#21313F; --dash:#2C4356;
+    --shadow:0 18px 42px rgba(0,0,0,.38); --shadow-sm:0 8px 22px rgba(0,0,0,.3);
+    --green:#5FBF85; --green-bg:#17301F;
+    --amber:#D9A94A; --amber-bg:#33290F;
+    --rose:#F08A8A; --rose-bg:#3A1D1D;
+    --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:radial-gradient(1100px 520px at 72% -60px,rgba(255,255,255,.65),rgba(255,255,255,0) 70%),var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px}
+:root[data-theme="dark"] body{background:radial-gradient(1100px 520px at 72% -60px,rgba(46,127,194,.12),rgba(46,127,194,0) 70%),var(--bg)}
+/* Signature hairline from the reference: a thin gradient rule across
+   the very top of the page, cyan through blue to a warm edge. */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:linear-gradient(90deg,#19B5E6 0%,#3E8BC7 42%,#7FB2D9 68%,#F0B27E 100%)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.view{display:none}
+.view.active{display:block}
+.divider{border:0;border-top:1px solid var(--line);margin:0}
+/* On the home view the numbered section headers carry the separation,
+   like the reference — the old dashed rules between sections go away. */
+#view-home .divider{display:none}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px)}
+.header-inner{max-width:900px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-weight:500;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#FFFFFF;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px rgba(23,168,216,.35)}
+.logo-mark svg{width:17px;height:17px;display:block}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a,.nav button{padding:8px 11px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:8px}
+.nav a:hover,.nav button:hover{color:var(--ink);background:var(--soft)}
+.theme-btn{width:36px;height:36px;padding:0;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+.theme-btn:hover{color:var(--ink);background:var(--soft)}
+.theme-btn svg{width:17px;height:17px;display:block}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+:root[data-theme="dark"] .theme-btn .moon{display:none}
+.theme-btn svg{transition:transform .35s ease}
+.theme-btn:active svg{transform:rotate(35deg) scale(.92)}
+/* Theme change — top-to-bottom background wipe, like the reference:
+   clicking the toggle reveals the new theme sweeping down the page
+   (header first, then content) instead of an instant swap.
+   Primary path uses the View Transitions API; the .theme-fade class
+   below is the fallback colour cross-fade for browsers without it. */
+::view-transition-old(root){animation:none;z-index:0}
+::view-transition-new(root){animation:theme-wipe .55s cubic-bezier(.4,0,.2,1) both;z-index:1}
+@keyframes theme-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .5s ease,color .5s ease,border-color .5s ease,fill .5s ease,stroke .5s ease !important}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+.menu-btn{display:none;background:none;border:0;font-size:14.5px;font-weight:500;color:var(--ink2);padding:8px 4px;min-height:44px}
+.mobile-nav{display:none;padding:4px 24px 16px;max-width:900px;margin:0 auto}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:11px 2px;font-size:15px;font-weight:500;color:var(--ink2);border-top:1px solid var(--line)}
+.mobile-nav a:first-child{border-top:0}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:64px;padding-bottom:46px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0 0 18px}
+.hero h1{font-family:var(--font-serif);font-size:clamp(54px,8.6vw,94px);line-height:.98;letter-spacing:-0.01em;font-weight:500;margin:0}
+.hero h1 .name-grad{font-style:italic;font-weight:500;background:linear-gradient(92deg,#1FB6E4 0%,#3E8BC7 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero-role{color:var(--teal);font-family:var(--font-mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin:20px 0 0;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.02em;min-height:48px;max-width:100%;overflow-wrap:anywhere;text-align:center;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn-hero-primary{background:linear-gradient(92deg,var(--accent1),var(--accent2));color:#FFFFFF;box-shadow:0 12px 26px rgba(23,140,205,.38)}
+.btn-hero-primary:hover{transform:translateY(-1px);box-shadow:0 16px 30px rgba(23,140,205,.42)}
+.btn-hero-ghost{background:var(--surface);color:var(--ink2);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn-hero-ghost:hover{color:var(--ink);transform:translateY(-1px)}
+.hero-tagline{font-family:var(--font-serif);font-style:italic;font-size:21px;color:var(--muted);margin:30px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-role-rotator{position:relative;display:inline-block;min-height:1.6em;vertical-align:top;max-width:100%}
+.hero-role-text{display:inline-block}
+/* Per-character blur transition — like the reference video: when the
+   line changes, each character blurs out and the next phrase's
+   character blurs in at the same position, staggered left to right,
+   so a soft blur wave sweeps across the line. Delays are set inline
+   per character by the rotator script. */
+.hero-char{display:inline-block;white-space:pre;transition:opacity .24s ease,filter .24s ease;will-change:opacity,filter}
+.hero-char.is-hidden{opacity:0;filter:blur(8px)}
+.role-layer-old{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap}
+.hero-body{margin-top:28px;display:grid;gap:18px}
+.hero-body p{margin:0;color:var(--ink2);font-size:17.5px;line-height:1.72;max-width:680px}
+.hero-body p strong{color:var(--ink);font-weight:600}
+.hero-body a.mail-link{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-style:wavy;text-decoration-color:var(--faint);text-underline-offset:4px;overflow-wrap:anywhere}
+.copy-email-btn{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:2px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);vertical-align:-7px;transition:background .15s ease,color .15s ease}
+.copy-email-btn:hover{background:var(--soft);color:var(--ink)}
+.copy-email-btn svg{width:15px;height:15px;display:block}
+.copy-feedback{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:600;color:var(--green);opacity:0;transition:opacity .2s ease;vertical-align:baseline}
+.copy-feedback.show{opacity:1}
+.social-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.social-pill{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;color:var(--ink2);box-shadow:var(--shadow-sm);transition:background .15s ease,color .15s ease,transform .15s ease;min-height:40px}
+.social-pill svg{width:16px;height:16px;display:block;flex-shrink:0}
+.social-pill[data-brand="linkedin"] svg{color:#0A66C2}
+.social-pill[data-brand="fiverr"] svg{color:#1DBF73}
+a.social-pill:hover{background:var(--surface);color:var(--ink);transform:translateY(-1px)}
+.social-pill.is-placeholder{opacity:.5;cursor:default}
+.social-pill::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:60}
+.social-pill:hover::after,.social-pill:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Sections ---------- */
+/* Numbered mono section markers, like the reference: "01  EXPERIENCE"
+   in letterspaced mono with a hairline running to the edge, then a
+   large thin serif title underneath. Numbers come from a CSS counter
+   over the home view's sections; labels from data-label attributes. */
+#view-home{counter-reset:sec}
+#view-home .section{counter-increment:sec}
+.section{padding-top:58px;padding-bottom:62px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:center;flex-wrap:wrap;row-gap:16px;margin-bottom:10px}
+.sec-head::before{content:"0" counter(sec) "   " attr(data-label);font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);white-space:pre}
+.sec-head::after{content:"";flex:1 1 40px;height:1px;background:var(--line);margin-left:18px}
+.sec-head .view-all{order:2;margin-left:14px}
+.sec-head h2{order:3;flex-basis:100%;font-family:var(--font-serif);font-size:clamp(32px,4.6vw,42px);font-weight:500;letter-spacing:-0.01em;line-height:1.08;margin:0}
+.view-all{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:none;border:0;padding:6px 0;white-space:nowrap}
+.view-all:hover{color:var(--teal)}
+.sec-note{color:var(--muted);font-size:15.5px;margin:0 0 6px;max-width:620px;line-height:1.7}
+
+/* ---------- Experience ---------- */
+/* The whole experience list sits in one large white card, like the
+   reference's record list: rows divided by hairlines inside it. */
+#expList,#workList{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px;margin-top:20px}
+.exp{padding:24px 0 14px}
+.exp + .exp{border-top:1px solid var(--line)}
+.exp-head{display:block;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.exp-head .exp-top,.exp-head .exp-sub{display:flex}
+.chev{display:inline-block;margin-left:8px;color:var(--faint);font-size:13px;transition:transform .18s ease;vertical-align:2px}
+.exp.collapsed .exp-body{display:none}
+.exp.collapsed .chev{transform:rotate(180deg)}
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.exp-company{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:0;display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.present-pill{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.present-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+.exp-date{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.exp-sub{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:2px}
+.exp-role{font-size:15px;color:var(--ink2)}
+.exp-loc{font-size:14px;color:var(--muted)}
+.exp-summary{color:var(--muted);font-size:15px;margin:12px 0 0;line-height:1.7}
+.exp-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.exp-list li{position:relative;padding-left:19px;color:var(--ink2);font-size:15px;line-height:1.65}
+.exp-list li::before{content:"";position:absolute;left:1px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--soft2)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+.tag.mono{font-family:var(--font-mono);font-size:11px}
+
+/* ---------- Projects ---------- */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 14px 20px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.proj-visual{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:26px 16px 0;cursor:pointer;transition:border-color .15s ease;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.proj-visual:hover{border-color:var(--dash)}
+.status-badge{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.status-badge i{width:6px;height:6px;border-radius:50%;display:block}
+.status-badge.live{background:var(--green-bg);color:var(--green)}
+.status-badge.live i{background:var(--green)}
+.status-badge.building{background:var(--amber-bg);color:var(--amber)}
+.status-badge.building i{background:var(--amber)}
+.status-badge.archived{background:var(--rose-bg);color:var(--rose)}
+.status-badge.archived i{background:var(--rose)}
+.proj-title-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.proj-title{font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:0;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.proj-title:hover{text-decoration:underline;text-underline-offset:3px}
+.proj-arrow{color:var(--faint);font-size:14px;flex-shrink:0}
+.proj-desc{color:var(--muted);font-size:14.5px;line-height:1.6;margin:5px 0 0}
+.proj-meta{font-size:13px;color:var(--faint);margin-top:9px}
+.proj-links{display:flex;gap:16px;margin-top:9px}
+.proj-links a{font-size:13.5px;font-weight:500;color:var(--ink2)}
+.proj-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Project preview mock (kept from previous build, restyled quiet) */
+.mock{border-radius:9px 9px 0 0;background:var(--surface);border:1px solid var(--line);border-bottom:0;overflow:hidden;display:flex;flex-direction:column;min-height:148px;width:92%;margin:0 auto;box-shadow:0 1px 4px rgba(20,20,20,.06)}
+.mock-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.mock-bar i{width:7px;height:7px;border-radius:50%;background:var(--soft2);display:block}
+.mock-bar em{margin-left:6px;font-style:normal;font-family:var(--font-mono);font-size:10px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-body{padding:12px;display:grid;gap:9px;flex:1;align-content:start}
+.mock-hero{border-radius:6px;background:var(--soft);padding:10px 12px}
+.mock-hero b{font-size:13px;line-height:1.25;letter-spacing:-0.01em;display:block;color:var(--ink)}
+.mock-hero span{font-size:11px;color:var(--muted)}
+.mock-lines{display:grid;gap:6px}
+.mock-lines i{display:block;height:6px;border-radius:999px;background:var(--soft)}
+.mock-lines i:nth-child(2){width:72%}
+.mock-lines i:nth-child(3){width:54%}
+.mock-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mock-tile{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--surface)}
+.mock-tile b{font-size:14px;display:block;line-height:1;color:var(--ink)}
+.mock-tile span{font-size:10px;color:var(--muted)}
+
+/* ---------- Filters (projects view) ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:13.5px;color:var(--ink2);min-height:38px;box-shadow:var(--shadow-sm)}
+.filter-btn:hover{border-color:var(--dash);color:var(--ink)}
+.filter-btn.active{background:linear-gradient(92deg,var(--accent1),var(--accent2));color:#FFFFFF;border-color:transparent;box-shadow:0 8px 20px rgba(23,140,205,.32)}
+.filter-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:24px 0 10px}
+.back-link{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);background:none;border:0;padding:8px 0;min-height:44px}
+#view-projects h1,#view-work h1{font-family:var(--font-serif);font-weight:600}
+.back-link:hover{color:var(--ink)}
+
+/* ---------- GitHub / Skills / About / Blog ---------- */
+.gh-link{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sec-head .gh-link{order:2;margin-left:14px}
+.gh-link:hover{color:var(--teal)}
+/* Heatmap is fluid: the 53 week columns share the card's inner width
+   equally and each cell is a square via aspect-ratio, so the graph
+   fills the card exactly at every viewport width. Month labels are
+   absolutely positioned over their week's column (set inline by
+   renderGithub); a stub label for a partial first month is dropped
+   there so labels never collide. */
+.gh-months{position:relative;height:16px}
+.gh-months span{position:absolute;top:0;font-size:10px;color:var(--faint);white-space:nowrap}
+.gh-grid{display:flex;gap:3px;margin-top:5px}
+.gh-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gh-cell{width:100%;aspect-ratio:1;border-radius:22%;background:var(--gh0);display:block;flex:none}
+.gh-cell.l1{background:var(--gh1)}.gh-cell.l2{background:var(--gh2)}.gh-cell.l3{background:var(--gh3)}.gh-cell.l4{background:var(--gh4)}
+.gh-cell.empty{background:transparent}
+.gh-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.gh-total{font-size:12.5px;color:var(--muted)}
+.gh-legend{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.gh-legend .gh-cell{width:9px;height:9px;aspect-ratio:auto;border-radius:2.5px}
+.gh-note{font-size:12px;color:var(--faint);margin:8px 0 0}
+.gh-scroll{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px;margin-top:20px}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.skill-pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:var(--ink2);box-shadow:var(--shadow-sm)}
+.skill-pill .sdot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+.blog-item{display:flex;justify-content:space-between;gap:16px;padding:6px 0 2px}
+.blog-item h3{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:0;margin:0}
+.blog-item p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:6px 0 0;max-width:540px}
+.blog-meta{font-size:13px;color:var(--faint);margin-top:9px}
+.blog-empty p{color:var(--muted);font-size:15px;line-height:1.7;margin:10px 0 0;max-width:540px}
+.quote{padding:64px 20px;text-align:center;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 90% 100% at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 100% at center,#000 30%,transparent 75%)}
+.quote blockquote{margin:0}
+.quote p{font-family:var(--font-serif);font-style:italic;font-size:24px;font-weight:500;letter-spacing:0;margin:0;color:var(--ink)}
+.quote cite{display:block;font-style:normal;font-size:13.5px;color:var(--muted);margin-top:10px}
+.about-body{display:grid;gap:16px;margin-top:14px}
+.about-body p{margin:0;color:var(--ink2);font-size:16px;line-height:1.75}
+.about-body p strong{color:var(--ink);font-weight:600}
+.empty-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;margin-top:16px}
+.empty-box b{font-size:15.5px;font-weight:600;display:block;margin-bottom:5px}
+.empty-box p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.65;max-width:520px}
+.plain-list{display:grid;margin-top:6px}
+.plain-item{padding:15px 0;border-top:1px solid var(--line)}
+.plain-item:first-child{border-top:0}
+.plain-item b{font-family:var(--font-serif);font-size:19px;font-weight:600;display:block}
+#about h3{font-family:var(--font-serif);font-weight:600}
+.plain-item .sub{font-size:13.5px;color:var(--muted);font-weight:500;margin:2px 0 5px}
+.plain-item p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.65}
+
+/* ---------- Contact ---------- */
+.contact-links{display:grid;grid-template-columns:minmax(0,1fr);margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:6px 22px;max-width:100%}
+.contact-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--line);min-width:0;max-width:100%}
+.contact-link:first-child{border-top:0}
+.contact-link .left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+.contact-link .left>span:last-child{min-width:0;flex:1 1 auto}
+.contact-icon{width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;flex-shrink:0;color:var(--ink2)}
+.contact-icon svg{width:16px;height:16px;display:block}
+.contact-link b{font-size:15px;font-weight:600;display:block}
+.contact-link .val{color:var(--muted);font-size:13.5px;display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+.contact-arrow{color:var(--faint);flex-shrink:0}
+a.contact-link:hover b{text-decoration:underline;text-underline-offset:3px}
+form{display:grid;gap:14px;margin-top:20px}
+label{font-size:13.5px;font-weight:600}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:400;min-height:44px;box-shadow:var(--shadow-sm)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.form-note{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;line-height:1.6}
+.success{display:none;background:var(--green-bg);color:var(--green);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500}
+.success.show{display:block}
+.error-text{color:#C23434;font-size:13px;margin-top:5px;display:none;font-weight:400}
+.error-text.show{display:block}
+@media (prefers-color-scheme: dark){.error-text{color:#E88}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-family:var(--font-mono);font-weight:500;font-size:13px;letter-spacing:.03em;border:1px solid transparent;background:linear-gradient(92deg,var(--accent1),var(--accent2));color:#FFFFFF;min-height:46px;box-shadow:0 10px 24px rgba(23,140,205,.32)}
+.btn:hover{opacity:.92}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--dash);opacity:1}
+
+/* ---------- Detail view ---------- */
+.detail-head{padding:34px 0 0}
+.detail-head h1{font-family:var(--font-serif);font-size:40px;line-height:1.1;letter-spacing:-0.01em;margin:14px 0 10px;font-weight:600}
+.detail-head .lead{font-size:16.5px;color:var(--muted);margin:0;line-height:1.7;max-width:600px}
+.detail-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.detail-visual{margin-top:22px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:30px 20px 0}
+.detail-visual .mock{min-height:230px}
+.detail-visual .mock-hero{padding:16px}
+.detail-visual .mock-hero b{font-size:17px}
+.detail-sec{padding:24px 0 0}
+.detail-sec h3{font-family:var(--font-serif);font-size:22px;font-weight:600;margin:0 0 10px}
+.detail-sec p{color:var(--ink2);margin:0 0 12px;line-height:1.75;font-size:15.5px}
+.detail-sec ul{margin:0;padding-left:19px;color:var(--ink2);font-size:15.5px;line-height:1.7}
+.detail-sec li{margin:6px 0}
+.spec-rows{border-top:1px solid var(--line);margin-top:4px}
+.spec-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;min-width:0}
+.spec-row span:first-child{color:var(--muted);flex-shrink:0}
+.spec-row span:last-child{font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+.detail-nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:28px 0 10px}
+.detail-nav a,.detail-nav button{background:none;border:0;font-size:14.5px;font-weight:500;color:var(--muted);padding:8px 0;min-height:44px;text-align:left;display:inline-flex;align-items:center}
+.detail-nav a:hover,.detail-nav button:hover{color:var(--ink)}
+
+/* ---------- Footer ---------- */
+footer{padding:36px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:28px}
+.footer-role{color:var(--muted);font-size:13.5px;margin-top:10px}
+.signature{font-family:"Caveat",cursive;font-size:34px;font-weight:600;color:var(--ink);line-height:1.1;margin-top:12px;transform:rotate(-2deg);transform-origin:left center}
+.footer-col h4{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:2px 0 14px}
+.footer-col nav{display:grid;gap:9px;justify-items:start}
+.footer-col nav a,.footer-col nav button{font-size:14px;color:var(--muted);background:none;border:0;padding:0;font-weight:400}
+.footer-col nav a:hover,.footer-col nav button:hover{color:var(--ink)}
+.footer-socials{display:grid;grid-template-columns:repeat(4,46px);gap:8px}
+.social-btn{position:relative;width:46px;height:38px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--ink2);display:inline-grid;place-items:center;flex-shrink:0;transition:background .15s ease,color .15s ease}
+.social-btn svg{width:16px;height:16px;display:block}
+.social-btn[data-brand="linkedin"] svg{color:#0A66C2}
+.social-btn[data-brand="fiverr"] svg{color:#1DBF73}
+a.social-btn:hover{background:var(--surface);color:var(--ink)}
+.social-btn.is-placeholder{opacity:.45;cursor:default}
+.social-btn::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:60}
+.social-btn:hover::after,.social-btn:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px dashed var(--dash)}
+.footer-bottom p{margin:0;color:var(--muted);font-size:13px}
+
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .header-inner{padding:0 20px;gap:10px}
+  .logo{font-size:11px;letter-spacing:.12em;min-width:0}
+  .logo>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav a,.nav button:not(.theme-btn){display:none}
+  .menu-btn{display:block;flex-shrink:0}
+  .mobile-nav{padding-left:20px;padding-right:20px}
+  .hero{padding-top:44px;padding-bottom:36px}
+  .hero h1{font-size:52px}
+  .hero-eyebrow{letter-spacing:.18em;line-height:1.9}
+  .hero-role{font-size:11px;letter-spacing:.16em;line-height:1.9}
+  .hero-cta{gap:10px}
+  .btn-hero{padding:12px 18px;font-size:12px}
+  .hero-body p{font-size:16.5px}
+  .proj-grid{grid-template-columns:1fr}
+  .section{padding-top:40px;padding-bottom:44px}
+  #expList,#workList{padding:4px 18px}
+  .gh-scroll{padding:16px 14px 12px}
+  .exp-date{white-space:normal}
+  /* Contact rows: tighter card padding, values wrap inside the card
+     instead of pushing it past the right edge of the screen. */
+  .contact-links{padding:6px 16px}
+  .contact-link{gap:10px;padding:14px 0}
+  .contact-link .left{gap:10px}
+  .contact-link .val{font-size:13px}
+  .contact-arrow{font-size:13px}
+  form .btn{max-width:100%}
+  /* Footer: stack to one column so the Connect icon row
+     (4 × 46px + gaps) never overflows a half-width column. */
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-socials{grid-template-columns:repeat(4,46px)}
+  .footer-bottom{gap:6px}
+  /* GitHub heatmap is fluid (columns share the card width), so on
+     phones it only needs tighter gaps — cells size themselves. */
+  .gh-grid{gap:2px}
+  .gh-col{gap:2px}
+  .gh-months span{font-size:9px}
+  .gh-legend .gh-cell{width:8px;height:8px}
+  .gh-foot{gap:8px}
+  /* Detail view headings and spec rows fit narrow screens. */
+  .detail-head h1{font-size:32px}
+  .detail-visual{padding:20px 12px 0}
+  .quote{padding:48px 20px}
+  .quote p{font-size:21px}
+  .blog-item{flex-wrap:wrap}
+}
+@media(max-width:360px){
+  .wrap{padding:0 16px}
+  .header-inner{padding:0 16px}
+  .hero h1{font-size:46px}
+  .gh-grid{gap:1.5px}
+  .gh-col{gap:1.5px}
+  .gh-legend .gh-cell{width:8px;height:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .social-pill,.social-btn,.social-pill::after,.social-btn::after,.theme-btn svg,.hero-char{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="#/" class="logo" data-nav><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="2" cy="2" r="1.7" fill="#fff"/><circle cx="6" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="2" r="1.7" fill="#fff"/><circle cx="2" cy="6" r="1.7" fill="#fff"/><circle cx="6" cy="6" r="1.7" fill="#fff"/><circle cx="10" cy="6" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="6" r="1.7" fill="#fff"/><circle cx="18" cy="6" r="1.7" fill="#fff"/><circle cx="2" cy="10" r="1.7" fill="#fff"/><circle cx="6" cy="10" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="10" r="1.7" fill="#fff"/><circle cx="14" cy="10" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="10" r="1.7" fill="#fff"/><circle cx="2" cy="14" r="1.7" fill="#fff"/><circle cx="6" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="14" r="1.7" fill="#fff"/><circle cx="2" cy="18" r="1.7" fill="#fff"/><circle cx="6" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="18" r="1.7" fill="#fff"/></svg></span><span>Md. Mohsin Hossain</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#/work" data-nav>Work</a>
+      <a href="#/projects" data-nav>Projects</a>
+      <a href="#blog" data-nav>Blog</a>
+      <a href="#about" data-nav>About</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#/work" data-nav>Work</a>
+    <a href="#/projects" data-nav>Projects</a>
+    <a href="#blog" data-nav>Blog</a>
+    <a href="#about" data-nav>About</a>
+    <a href="#contact" data-nav>Contact</a>
+  </div>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<main id="view-home" class="view active">
+  <section class="hero wrap">
+    <p class="hero-eyebrow">Full-Stack Developer · Frontend &amp; Backend</p>
+    <h1 id="heroName">Md. Mohsin Hossain</h1>
+    <p class="hero-role"><span class="sr-only">Full-Stack Developer — React, Next.js, TypeScript, Node.js and PostgreSQL</span><span class="hero-role-rotator" aria-hidden="true"><span class="hero-role-text" id="heroRoleText">Full-Stack Developer</span></span></p>
+    <div class="hero-body" id="heroIntro"></div>
+    <div class="hero-cta">
+      <a class="btn-hero btn-hero-primary" href="mailto:mohsinshawon18@gmail.com">mohsinshawon18@gmail.com <span aria-hidden="true">↗</span></a>
+      <a class="btn-hero btn-hero-ghost" href="#/projects" data-nav>View projects <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="social-pills" id="heroSocials" aria-label="Social links"></div>
+    <p class="hero-tagline">Clean code, thoughtful interfaces, reliable systems.</p>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="experience">
+    <div class="sec-head" data-label="Experience"><h2>Experience</h2><a class="view-all" href="#/work" data-nav aria-label="View resume — open the full work history">View resume ↗</a></div>
+    <div id="expList"></div>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="work">
+    <div class="sec-head" data-label="Selected Work"><h2>Projects</h2><a class="view-all" href="#/projects" data-nav>View all ↗</a></div>
+    <div class="proj-grid" id="featuredGrid"></div>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="github">
+    <div class="sec-head" data-label="On GitHub"><h2>GitHub</h2><a class="gh-link" href="https://github.com/MH-Shawon" target="_blank" rel="noreferrer noopener">@MH-Shawon ↗</a></div>
+    <div class="gh-scroll">
+      <div class="gh-months" id="ghMonths" aria-hidden="true"></div>
+      <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub contribution activity over the last year"></div>
+    </div>
+    <div class="gh-foot">
+      <span class="gh-total" id="ghTotal"></span>
+      <span class="gh-legend" aria-hidden="true">Less <span class="gh-cell l0"></span><span class="gh-cell l1"></span><span class="gh-cell l2"></span><span class="gh-cell l3"></span><span class="gh-cell l4"></span> More</span>
+    </div>
+    <p class="gh-note">Contribution snapshot from github.com/MH-Shawon, taken Dec 2, 2026 — the live profile always has the latest.</p>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="skills">
+    <div class="sec-head" data-label="What I Use"><h2>Skills</h2><button class="view-all" id="skillsToggle" aria-expanded="false">View all ↗</button></div>
+    <div class="skills-wrap" id="skillsList"></div>
+    <div class="skills-wrap" id="skillsExtra" hidden></div>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="blog">
+    <div class="sec-head" data-label="Writing"><h2>Blog</h2></div>
+    <div id="blogArea"></div>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="about">
+    <div class="sec-head" data-label="About"><h2>About</h2></div>
+    <div class="about-body" id="aboutBody"></div>
+    <div style="margin-top:22px">
+      <h3 style="font-size:14.5px;font-weight:600;margin:0 0 10px">Professional focus</h3>
+      <div class="tag-row" style="margin-top:0" id="focusTags"></div>
+    </div>
+    <div style="margin-top:26px">
+      <h3 style="font-size:16.5px;font-weight:600;margin:0 0 4px">Testing &amp; quality</h3>
+      <div class="plain-list" id="qaList"></div>
+    </div>
+    <div style="margin-top:26px">
+      <h3 style="font-size:16.5px;font-weight:600;margin:0 0 4px">Education &amp; training</h3>
+      <div class="plain-list" id="eduList"></div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="divider"></div>
+
+  <section class="section wrap" id="contact">
+    <div class="sec-head" data-label="Get In Touch"><h2>Contact</h2></div>
+    <p class="sec-note">Open to full-time roles, freelance projects and collaborations. Email and LinkedIn are the fastest ways to reach me.</p>
+    <div class="contact-links" id="contactLinks"></div>
+    <form id="contactForm" novalidate>
+      <div class="form-note">This form validates in the browser only — messages aren't delivered until the backend is connected in a later phase. Please use the email link above for a real message today.</div>
+      <div><label for="cf-name">Your name<input id="cf-name" name="name" autocomplete="name" placeholder="Jane Smith" /></label><div class="error-text" id="err-name">Please add your name (at least 2 characters).</div></div>
+      <div><label for="cf-email">Email<input id="cf-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" /></label><div class="error-text" id="err-email">Please add a valid email address.</div></div>
+      <div><label for="cf-subject">Subject<input id="cf-subject" name="subject" placeholder="Project enquiry / Role opportunity" /></label><div class="error-text" id="err-subject">Please add a subject.</div></div>
+      <div><label for="cf-msg">Message<textarea id="cf-msg" name="message" placeholder="Tell me about the project, timeline and what you need…"></textarea></label><div class="error-text" id="err-msg">Please write a message of at least 20 characters.</div></div>
+      <div class="success" id="formSuccess">✓ Validated — this demo doesn't send yet. Your message is ready to copy into an email, or connect the Phase 2 API to enable real delivery.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="btn">Validate &amp; preview message</button><a id="mailtoBtn" class="btn btn-ghost" href="#">Open in email app ↗</a></div>
+    </form>
+  </section>
+</main>
+
+<!-- ============ PROJECTS VIEW ============ -->
+<main id="view-projects" class="view">
+  <section class="wrap" style="padding:26px 20px 70px">
+    <a class="back-link" href="#/" data-nav>← Home</a>
+    <h1 style="font-size:26px;letter-spacing:-0.02em;margin:14px 0 8px;font-weight:700">Projects</h1>
+    <p style="color:var(--muted);margin:0;font-size:15.5px;line-height:1.7;max-width:560px">Software projects only — full-stack applications, APIs and testing work. Filter by category or technology.</p>
+    <div class="filter-label">Category</div>
+    <div class="filters" id="catFilters"></div>
+    <div class="filter-label">Technology</div>
+    <div class="filters" id="techFilters"></div>
+    <p id="resultCount" style="font-size:13.5px;color:var(--faint);margin:22px 0 0"></p>
+    <div class="proj-grid" id="allProjectsGrid"></div>
+    <div id="emptyState" class="empty-box" style="display:none"><b>No projects match that filter.</b><p>Try a different category or technology.</p><button class="btn" style="margin-top:14px" onclick="resetFilters()">Clear filters</button></div>
+  </section>
+</main>
+
+<!-- ============ WORK VIEW (/work route) ============ -->
+<main id="view-work" class="view">
+  <section class="wrap" style="padding:26px 20px 70px">
+    <a class="back-link" href="#/" data-nav>← Home</a>
+    <h1 style="font-size:26px;letter-spacing:-0.02em;margin:14px 0 8px;font-weight:700">Work</h1>
+    <p style="color:var(--muted);margin:0;font-size:15.5px;line-height:1.7;max-width:560px">Where I've worked and what I built there, newest first.</p>
+    <hr class="divider" style="margin-top:28px">
+    <div id="workList"></div>
+  </section>
+</main>
+
+<!-- ============ DETAIL VIEW ============ -->
+<main id="view-detail" class="view">
+  <section class="wrap" style="padding:26px 20px 70px">
+    <a class="back-link" href="#/projects" data-nav>← All projects</a>
+    <div id="detailContent"></div>
+  </section>
+</main>
+
+<section class="quote wrap" aria-label="Quote">
+  <blockquote>
+    <p>&ldquo;Make it work, make it right, make it fast&rdquo;</p>
+    <cite>Kent Beck</cite>
+  </blockquote>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#/" class="logo" data-nav><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="2" cy="2" r="1.7" fill="#fff"/><circle cx="6" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="2" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="2" r="1.7" fill="#fff"/><circle cx="2" cy="6" r="1.7" fill="#fff"/><circle cx="6" cy="6" r="1.7" fill="#fff"/><circle cx="10" cy="6" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="6" r="1.7" fill="#fff"/><circle cx="18" cy="6" r="1.7" fill="#fff"/><circle cx="2" cy="10" r="1.7" fill="#fff"/><circle cx="6" cy="10" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="10" r="1.7" fill="#fff"/><circle cx="14" cy="10" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="10" r="1.7" fill="#fff"/><circle cx="2" cy="14" r="1.7" fill="#fff"/><circle cx="6" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="14" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="14" r="1.7" fill="#fff"/><circle cx="2" cy="18" r="1.7" fill="#fff"/><circle cx="6" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="10" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="14" cy="18" r="1.7" fill="#fff" opacity=".22"/><circle cx="18" cy="18" r="1.7" fill="#fff"/></svg></span><span>Md. Mohsin Hossain</span></a>
+        <div class="footer-role">Full-Stack Developer</div>
+        <div class="signature" aria-hidden="true">Mohsin Hossain</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <nav aria-label="Footer">
+          <a href="#/work" data-nav>Work</a>
+          <a href="#/projects" data-nav>Projects</a>
+          <a href="#blog" data-nav>Blog</a>
+          <a href="#about" data-nav>About</a>
+          <a href="#contact" data-nav>Contact</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="footer-socials" id="footerSocials" aria-label="Social links"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Md Mohsin Hossain. All rights reserved.</p>
+      <p>Last updated Dec 2, 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   ARCHITECTURE — mirrors the requested Next.js structure in one file:
+   types/     → entity shapes documented below
+   data/      → DATA.* modules (demo content, clearly marked DEMO)
+   services/  → async get*() functions — replace bodies with fetch()
+                to /api/* in Phase 2 without touching the UI.
+   config/    → DATA.siteSettings + DATA.socialLinks (single source
+                of truth for hero pills, contact links and footer)
+   Future routes (placeholders only, NOT built):
+     /admin, /admin/projects, /admin/projects/new,
+     /admin/projects/[id]/edit, /admin/profile, /admin/skills,
+     /admin/experience, /admin/blog, /admin/settings
+   Project shape: { id, title, slug, shortDescription, fullDescription,
+     technologies[], category, role, contributions[], liveUrl,
+     githubUrl, featured, status, archived, createdAt, updatedAt }
+===================================================================== */
+const DATA = {
+  siteSettings:{ siteName:"Md Mohsin Hossain — Portfolio" },
+  profile:{
+    name:"Md. Mohsin Hossain", nickname:"Shawon", role:"Full-Stack Developer",
+    rotatingRoles:["Full-Stack Developer","React · Next.js · TypeScript","Node.js · PostgreSQL · MongoDB","Testing with Jest & Playwright"],
+    specialization:"Full-Stack Development · React · Next.js · TypeScript",
+    intro:[
+      "Hi, I'm <strong>Mohsin</strong>. I specialize in creating <strong>intuitive</strong> and <strong>user-friendly</strong> applications, focusing on performance, design, scalability and best practices.",
+      "I work across both <strong>frontend</strong> and <strong>backend</strong>, through to <strong>deployment</strong>, creating clean, reliable solutions that deliver real value. I <strong>care more</strong> about choosing the right tools and achieving results than being tied to specific technologies.",
+      "Have an <strong>idea</strong> or a <strong>role</strong> in mind? Say hi at <a class=\"mail-link\" href=\"mailto:mohsinshawon18@gmail.com\">mohsinshawon18@gmail.com</a> <button type=\"button\" class=\"copy-email-btn\" onclick=\"copyHeroEmail(this)\" aria-label=\"Copy email address mohsinshawon18@gmail.com\" title=\"Copy email\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg></button><span class=\"copy-feedback\" aria-live=\"polite\"></span> or find me below."
+    ],
+    about:[
+      "I'm a Full-Stack Developer with around two years of professional experience, working primarily on Ubuntu Linux. My development journey has been built around the modern JavaScript ecosystem — React and Next.js on the frontend, Node.js and Express on the backend, with PostgreSQL and MongoDB underneath.",
+      "My day-to-day work spans developing frontend and backend features, building reusable components, integrating REST APIs, managing databases, implementing authentication, testing application functionality, and deploying production applications. I also work on QA — automated testing with Jest and Playwright, API testing, and systematic bug fixing — because software quality is part of building, not a step after it.",
+      "My approach is simple: clean, typed, maintainable code; thoughtful user experiences; and applications that hold up in real use. I'm interested in building useful digital products, improving my system design and problem-solving, and growing into a stronger engineer with every project."
+    ],
+    focus:["Full-Stack Web Development","Frontend Engineering","Backend Development","REST API Development","Database Design & Integration","Automated Software Testing","Application Performance & Reliability"]
+  },
+  // DEMO DATA — realistic sample projects based on Shawon's real project names. Replace via API in Phase 2.
+  projects:[
+    { id:"p1", slug:"archiconnect-store", title:"ArchiConnect Academy / Store", category:"Full-Stack", status:"Published", archived:false,
+      shortDescription:"Construction materials marketplace and learning platform — catalogue, storefront and academy in one product.",
+      fullDescription:"A digital platform for construction materials combining a marketplace/storefront with an academy side. Built as a modern full-stack application with a component-driven frontend, REST API integration, and structured product/catalogue data — designed so non-technical content can grow without code changes.",
+      technologies:["Next.js","TypeScript","React","Tailwind CSS","Node.js","PostgreSQL"], role:"Full-Stack Developer",
+      contributions:["Built reusable storefront and catalogue components","Integrated REST APIs for products and content","Modelled catalogue data for scalable browsing and filtering","Worked on authentication flows and protected areas","Tested key journeys and fixed production bugs"],
+      liveUrl:"https://mohsin-hossain-portfolio.vercel.app/", githubUrl:"https://github.com/MH-Shawon", featured:true, createdAt:"2024-11-01", updatedAt:"2026-11-20" },
+    { id:"p2", slug:"power-tools-management", title:"Power Tools Management", category:"E-commerce", status:"Published", archived:false,
+      shortDescription:"E-commerce management app for power tools — inventory, orders and Stripe payments with Firebase auth.",
+      fullDescription:"An e-commerce management application covering product inventory, ordering and payments. Frontend in React + Tailwind, Firebase for authentication, an Express/MongoDB API, and Stripe for checkout — a complete purchase flow from browse to paid order.",
+      technologies:["React","Tailwind CSS","Firebase","Express.js","MongoDB","Stripe"], role:"Full-Stack Developer",
+      contributions:["Built product, cart and order management UI","Implemented Firebase authentication and route protection","Built Express + MongoDB APIs for products and orders","Integrated Stripe payment flow","Handled loading, error and empty states across the shop"],
+      liveUrl:"https://mohsin-hossain-portfolio.vercel.app/", githubUrl:"https://github.com/MH-Shawon", featured:true, createdAt:"2024-06-01", updatedAt:"2026-09-14" },
+    { id:"p3", slug:"reallybrief", title:"ReallyBrief", category:"Backend / API", status:"Published", archived:false,
+      shortDescription:"Backend-focused web application — API design, integration work and PostgreSQL data layer.",
+      fullDescription:"A web application where my focus was the backend: designing and integrating APIs and building the PostgreSQL data layer underneath. Emphasis on clean API contracts, reliable queries, and a structure the frontend could consume predictably.",
+      technologies:["Node.js","Express.js","PostgreSQL","REST APIs","TypeScript"], role:"Backend Developer",
+      contributions:["Designed REST API endpoints and contracts","Built PostgreSQL schema and queries","Integrated backend services with the frontend","Added validation and consistent error handling","Tested APIs with Postman and automated checks"],
+      liveUrl:"https://mohsin-hossain-portfolio.vercel.app/", githubUrl:"https://github.com/MH-Shawon", featured:true, createdAt:"2025-02-01", updatedAt:"2026-10-02" },
+    { id:"p4", slug:"taskflow-dashboard", title:"TaskFlow — Team Task Dashboard", category:"Full-Stack", status:"Building", archived:false,
+      shortDescription:"Team task management dashboard — projects, tasks, roles and activity built as a full-stack web application.",
+      fullDescription:"A full-stack task management application for small teams: project boards, task assignment, role-based access and activity history. React frontend with a Node.js / Express REST API and PostgreSQL data layer, covered by Jest API tests and Playwright journeys for the critical flows.",
+      technologies:["React","TypeScript","Node.js","Express.js","PostgreSQL","Tailwind CSS"], role:"Full-Stack Developer",
+      contributions:["Designed PostgreSQL schema for projects, tasks and roles","Built REST APIs with authentication and authorisation","Built board, task detail and filtering UI in React","Added Jest API tests and Playwright end-to-end coverage","Handled loading, empty and error states throughout"],
+      liveUrl:"https://mohsin-hossain-portfolio.vercel.app/", githubUrl:"https://github.com/MH-Shawon", featured:true, createdAt:"2025-08-01", updatedAt:"2026-11-28" },
+    { id:"p5", slug:"playwright-qa-starter", title:"E2E Testing Starter — Playwright + Jest", category:"Testing / QA", status:"Archived", archived:true,
+      shortDescription:"Reusable automated testing setup: Playwright end-to-end journeys plus Jest unit/API coverage.",
+      fullDescription:"A practical QA starter that reflects how I test real projects: Playwright for critical user journeys (auth, browsing, checkout-style flows), Jest for unit and API-level checks, and a structure that drops into a Next.js or React + Express codebase.",
+      technologies:["Playwright","Jest","TypeScript","Node.js"], role:"Developer & QA",
+      contributions:["Set up Playwright journeys for critical flows","Wrote Jest unit and API test patterns","Added fixtures and reusable page helpers","Documented how to run and extend the suite"],
+      liveUrl:"https://github.com/MH-Shawon", githubUrl:"https://github.com/MH-Shawon", featured:false, createdAt:"2025-05-01", updatedAt:"2026-08-19" }
+  ],
+  // Grouped exactly as specified for this redesign — simple lists, no skill bars.
+  skills:[
+    { group:"Frontend", items:["React","Next.js","TypeScript","JavaScript","Tailwind CSS","Redux"] },
+    { group:"Backend", items:["Express.js","Node.js","REST APIs"] },
+    { group:"Database", items:["PostgreSQL","MongoDB"] },
+    { group:"Testing", items:["Jest","Playwright","API Testing","Automated Testing"] },
+    { group:"Tools", items:["Git","GitHub","Postman"] }
+  ],
+  experience:[
+    { role:"Full-Stack Developer", company:"Production Web Applications", period:"2024 — Present", type:"", location:"",
+      summary:"Building and maintaining real-world web applications end to end — features, APIs, databases, auth, testing and deployment.",
+      bullets:["Develop frontend and backend features in React / Next.js and Node.js","Build reusable components and integrate REST APIs","Manage PostgreSQL and MongoDB data layers","Implement authentication and authorisation systems","Deploy and maintain production applications"],
+      tags:["Next.js","TypeScript","Node.js","PostgreSQL"] },
+    { role:"Developer — QA & Automation", company:"Across client & product projects", period:"2024 — Present", type:"", location:"",
+      summary:"QA work woven into development: automated tests, API checks and systematic bug fixing to raise release confidence.",
+      bullets:["Write Playwright end-to-end tests for critical journeys","Use Jest for unit and integration coverage","Run API, performance and security testing passes","Identify, reproduce and fix bugs with clear reports"],
+      tags:["Playwright","Jest","API Testing"] }
+  ],
+  qa:[
+    ["End-to-End — Playwright","Critical journeys covered automatically: sign-in, browsing, cart and checkout-style flows, on every meaningful change."],
+    ["Unit & API — Jest","Components, utilities and API contracts tested close to the code, with Postman collections for manual exploration."],
+    ["Beyond functional","Performance and security checks, cross-device responsive passes, and regression runs before production deploys."]
+  ],
+  // DEMO DATA — education & training structure. Real entries are added via the future admin/API.
+  education:[
+    { title:"Full-Stack Web Development", institution:"Professional practice & continuous learning", period:"2023 — Present", description:"Ongoing professional development across the modern JavaScript ecosystem — React, Next.js, Node.js, PostgreSQL and MongoDB — applied daily in production project work." },
+    { title:"Automated Testing — Jest & Playwright", institution:"Applied in production projects", period:"Ongoing practice", description:"Unit, API and end-to-end testing applied to real applications: critical user journeys, regression coverage and release checks." }
+  ],
+  blog:[], // Future-ready: posts will be managed via backend/admin. Empty = honest empty state, no invented articles.
+  /* REAL DATA — GitHub contribution snapshot for @MH-Shawon fetched from
+     GitHub's public chart on Dec 2, 2026 (ghchart.rshah.org render of
+     github.com/MH-Shawon). scores = one digit per day, column-major
+     (weeks × Sun–Sat), starting Sun Nov 30, 2025. Digit = contributions
+     that day. Total = 68. Refresh by re-fetching in a future build. */
+  github:{ username:"MH-Shawon", start:"2025-11-30", scores:"01110000000000000000111011000000001010000000004000001100100100000000000000011120010100000000000000010000000001000000000001200002111100000000010000000001100000001010000000000010001000011000000010000010000011000000010001000000000000001111100000000000000001000000000000000000000000000000101100000001000000000000001000000000000000000000000001110000000000010000000010100000" },
+  // Extra skills revealed by "View all" — same central skills source.
+  skillsExtra:["Framer Motion","TanStack React Query","Firebase","Stripe","DBeaver","Vercel","Netlify","Linux / Ubuntu"],
+  /* CENTRAL SOCIAL CONFIG — single source of truth for hero pills,
+     contact links and footer icons. Managed later via Admin → Settings.
+     GitHub and LinkedIn use Shawon's real links (provided Dec 2, 2026).
+     The email address already appears in the hero copy ("Say hi at …"),
+     so there is no Email pill/button — X / Twitter takes its place in
+     the hero pills and footer icons. Email stays in this config only
+     for the Contact list, the copy button and the mailto form action.
+     Fiverr and X remain PLACEHOLDERS (href:"") — no real profile URL
+     has been provided for either, so none is invented here.
+     Paste a real URL into href and it goes live everywhere. */
+  socialLinks:[
+    { id:"github", label:"GitHub", icon:"github", value:"github.com/MH-Shawon", href:"https://github.com/MH-Shawon", note:"Code, projects & activity" },
+    { id:"linkedin", label:"LinkedIn", icon:"linkedin", value:"linkedin.com/in/md-mohsin-hossain-324b9b1b7", href:"https://www.linkedin.com/in/md-mohsin-hossain-324b9b1b7/", note:"Professional profile" },
+    { id:"fiverr", label:"Fiverr", icon:"fiverr", value:"Profile URL to be added", href:"", note:"Freelance services" },
+    { id:"x", label:"X / Twitter", icon:"x", value:"Profile URL to be added", href:"", note:"Posts & updates" },
+    { id:"email", label:"Email", icon:"mail", value:"mohsinshawon18@gmail.com", href:"mailto:mohsinshawon18@gmail.com", note:"Fastest for roles & projects" }
+  ],
+  testimonials:[] // Intentionally empty — no testimonials invented. Populated via admin/API in Phase 2.
+};
+
+/* ---------- Services (async — swap with fetch('/api/...') later) ---------- */
+const delay = (v)=>Promise.resolve(v);
+const getProfile = async()=>delay(DATA.profile);
+const getProjects = async()=>delay([...DATA.projects]);
+const getFeaturedProjects = async()=>delay(DATA.projects.filter(p=>p.featured));
+const getProjectBySlug = async(slug)=>delay(DATA.projects.find(p=>p.slug===slug)||null);
+const getSkills = async()=>delay(DATA.skills);
+const getExperiences = async()=>delay(DATA.experience);
+const getSocialLinks = async()=>delay(DATA.socialLinks);
+const getEducation = async()=>delay(DATA.education);
+const getBlogPosts = async()=>delay(DATA.blog);
+const getSiteSettings = async()=>delay(DATA.siteSettings);
+
+/* ---------- Helpers ---------- */
+const $ = (s)=>document.querySelector(s);
+const esc = (s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Brand icons — GitHub / LinkedIn / Fiverr / X paths from Simple Icons
+   (24×24, fill); Email uses a Lucide-style envelope (stroke).
+   All inherit currentColor. */
+const SOCIAL_ICONS = {
+  github:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>',
+  fiverr:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.6 9.75c-.28-.09-.57-.13-.87-.13-.24-.5-.6-.94-1.05-1.28-.66-.5-1.47-.77-2.35-.77h-.92c.02-.33.05-.68.13-1.04.17-.71.54-1.13 1.16-1.13.16 0 .3.02.44.05V3.48a5.7 5.7 0 0 0-1.24-.13c-2.1 0-3.47 1.1-4.1 3.3-.27.93-.38 1.9-.4 2.64v.28h-2.32c-.11-.5-.5-2-2.22-2H4.53v2.18h1.5v9.62h-1.5v2.18h6.13v-2.18h-1.5V9.75h2v9.62h-1.5v2.18h6.13v-2.18h-1.5V9.75h3.1c.18-.69.55-1.05 1.24-1.05.63 0 1.02.42 1.27 1.05h2.7z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>'
+};
+function socialIconHTML(l){ return SOCIAL_ICONS[l.icon]||''; }
+/* Hero pill: icon + label. Live href → new tab (mailto same-tab).
+   Placeholder href ("") → dimmed non-link span with a "coming soon" tooltip. */
+function socialPillHTML(l){
+  const tip = l.href ? l.label : l.label+' — link coming soon';
+  const inner = socialIconHTML(l) + '<span>' + esc(l.label) + '</span>';
+  if(!l.href) return `<span class="social-pill is-placeholder" data-brand="${esc(l.id)}" role="img" aria-label="${esc(l.label)} (profile link not added yet)" data-tooltip="${esc(tip)}" title="${esc(tip)}">${inner}</span>`;
+  const ext = l.href.indexOf('mailto:')===0 ? '' : ' target="_blank" rel="noreferrer noopener"';
+  return `<a class="social-pill" data-brand="${esc(l.id)}" href="${esc(l.href)}"${ext} aria-label="${esc(l.label)}" data-tooltip="${esc(l.label)}" title="${esc(l.label)}">${inner}</a>`;
+}
+/* Footer icon button: icon only, same placeholder rules. */
+function socialButtonHTML(l){
+  const tip = l.href ? l.label : l.label+' — link coming soon';
+  const inner = socialIconHTML(l);
+  if(!l.href) return `<span class="social-btn is-placeholder" data-brand="${esc(l.id)}" role="img" aria-label="${esc(l.label)} (profile link not added yet)" data-tooltip="${esc(tip)}" title="${esc(tip)}">${inner}</span>`;
+  const ext = l.href.indexOf('mailto:')===0 ? '' : ' target="_blank" rel="noreferrer noopener"';
+  return `<a class="social-btn" data-brand="${esc(l.id)}" href="${esc(l.href)}"${ext} aria-label="${esc(l.label)}" data-tooltip="${esc(l.label)}" title="${esc(l.label)}">${inner}</a>`;
+}
+function mockHTML(p, large){
+  return `<div class="mock"><div class="mock-bar"><i></i><i></i><i></i><em>/${esc(p.slug)}</em></div><div class="mock-body"><div class="mock-hero"><span>${esc(p.category)} · ${esc(p.role)}</span><b>${esc(p.title)}</b></div>${large?'<div class="mock-cols"><div class="mock-tile"><b>'+p.technologies.length+'</b><span>Technologies</span></div><div class="mock-tile"><b>'+p.contributions.length+'</b><span>Contributions</span></div><div class="mock-tile"><b>'+statusLabel(p)+'</b><span>Status</span></div></div>':''}<div class="mock-lines"><i></i><i></i><i></i></div></div></div>`;
+}
+function statusLabel(p){
+  if(p.archived || p.status==='Archived') return 'Archived';
+  if(p.status==='Building') return 'Building';
+  return 'Live';
+}
+function statusBadgeHTML(p){
+  const label = statusLabel(p);
+  return `<span class="status-badge ${label.toLowerCase()}"><i></i>${label}</span>`;
+}
+function projectCardHTML(p){
+  return `<article class="proj">
+    <a class="proj-visual" href="#/projects/${esc(p.slug)}" data-nav aria-label="Open ${esc(p.title)}">${statusBadgeHTML(p)}${mockHTML(p)}</a>
+    <div class="proj-title-row"><a class="proj-title" href="#/projects/${esc(p.slug)}" data-nav>${esc(p.title)}</a><span class="proj-arrow" aria-hidden="true">↗</span></div>
+    <p class="proj-desc">${esc(p.shortDescription)}</p>
+    <div class="proj-meta">${esc(p.category)} · ${p.technologies.slice(0,4).map(esc).join(' · ')}</div>
+    <div class="proj-links"><a href="${esc(p.githubUrl)}" target="_blank" rel="noreferrer noopener" aria-label="${esc(p.title)} on GitHub">GitHub ↗</a>${p.liveUrl?`<a href="${esc(p.liveUrl)}" target="_blank" rel="noreferrer noopener" aria-label="${esc(p.title)} live demo">Live demo ↗</a>`:''}</div>
+  </article>`;
+}
+
+/* ---------- Router — real hash routes: #/ (home), #/work,
+   #/projects, #/projects/[slug], and home sections #blog / #about /
+   #contact / #experience / #skills / #github.
+   Why the rewrite: the old switcher scrolled SMOOTHLY to the top on
+   every view change and fired a second smooth scroll 80ms later for
+   section links. Two competing smooth-scroll animations cancel each
+   other in mobile webviews, so taps on Blog / About / Contact from
+   the Projects / Work / Detail views silently landed back at the top
+   of Home — navigation looked dead. Now: one delegated click handler
+   sets the hash, a single hashchange router does the work, view
+   switches jump to the top INSTANTLY, the mobile menu closes BEFORE
+   any scrolling (closing it shifts the layout), and a section scroll
+   is the only smooth scroll, issued after the final layout settles.
+   Back / forward buttons and deep links work through the same path. */
+let state = { view:'home', cat:'All', tech:'All', slug:null };
+function jumpTop(){
+  const el=document.documentElement, prev=el.style.scrollBehavior;
+  el.style.scrollBehavior='auto';
+  window.scrollTo(0,0);
+  el.style.scrollBehavior=prev;
+}
+function activateView(v){
+  state.view=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('#view-'+v).classList.add('active');
+  if(v==='projects') renderProjectsPage();
+  if(v==='work') renderWorkPage();
+}
+function showView(v){ activateView(v); jumpTop(); }
+function closeMenu(){ $('#mobileNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false'); }
+function goSectionNow(id){
+  closeMenu();
+  if(state.view!=='home') activateView('home');
+  jumpTop();
+  /* Wait two frames so the home view (and the closed mobile menu)
+     have their final layout before the one smooth scroll starts. */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const t=document.getElementById(id);
+    if(!t) return;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    /* Safety net: if the smooth scroll is throttled or interrupted
+       (mobile webviews do this on long jumps), snap to the section
+       once it should have finished — unless the user has already
+       taken over scrolling themselves. */
+    let cancelled=false;
+    const cancel=()=>{ cancelled=true; };
+    window.addEventListener('wheel',cancel,{once:true,passive:true});
+    window.addEventListener('touchmove',cancel,{once:true,passive:true});
+    setTimeout(()=>{
+      window.removeEventListener('wheel',cancel);
+      window.removeEventListener('touchmove',cancel);
+      if(cancelled || state.view!=='home') return;
+      const r=t.getBoundingClientRect();
+      if(Math.abs(r.top-70)>120){
+        const y=window.scrollY + r.top - 70;
+        const el=document.documentElement, prev=el.style.scrollBehavior;
+        el.style.scrollBehavior='auto';
+        window.scrollTo(0,y);
+        el.style.scrollBehavior=prev;
+      }
+    },1600);
+  }));
+}
+function routeFromHash(){
+  const h=location.hash||'#/';
+  closeMenu();
+  if(h==='#/work'){ showView('work'); return; }
+  if(h==='#/projects'){ showView('projects'); return; }
+  if(h.indexOf('#/projects/')===0){ renderDetail(decodeURIComponent(h.slice('#/projects/'.length))); return; }
+  if(h==='#/'||h==='#'||h===''){ showView('home'); return; }
+  const id=h.slice(1);
+  if(['experience','github','skills','blog','about','contact'].indexOf(id)!==-1){ goSectionNow(id); return; }
+  showView('home');
+}
+function go(route){
+  if(!route) return;
+  if(location.hash===route) routeFromHash();
+  else location.hash=route; /* hashchange fires routeFromHash */
+}
+document.addEventListener('click',function(e){
+  const a=e.target && e.target.closest ? e.target.closest('a[data-nav]') : null;
+  if(!a) return;
+  e.preventDefault();
+  go(a.getAttribute('href'));
+});
+window.addEventListener('hashchange',routeFromHash);
+/* Kept for compatibility with any remaining callers. */
+function goWork(e){ if(e) e.preventDefault(); go('#/work'); }
+function goHome(e){ if(e) e.preventDefault(); go('#/'); }
+function goSection(e,id){ if(e) e.preventDefault(); go('#'+id); }
+function openProject(slug){ go('#/projects/'+slug); }
+/* Copy-email button in the hero — copies the address from the central
+   social config, with a small "Copied" confirmation next to the button. */
+async function copyHeroEmail(btn){
+  const link = DATA.socialLinks.find(l=>l.id==='email');
+  const addr = link && link.href.indexOf('mailto:')===0 ? link.href.slice(7) : 'mohsinshawon18@gmail.com';
+  const feedback = btn.parentElement ? btn.parentElement.querySelector('.copy-feedback') : null;
+  const show = ()=>{ if(feedback){ feedback.textContent='Copied'; feedback.classList.add('show'); setTimeout(()=>feedback.classList.remove('show'),1800); } };
+  try{ await navigator.clipboard.writeText(addr); show(); }
+  catch(err){
+    const ta=document.createElement('textarea'); ta.value=addr; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); show(); }catch(e){ if(feedback){ feedback.textContent=addr; feedback.classList.add('show'); } }
+    ta.remove();
+  }
+}
+$('#menuBtn').addEventListener('click',()=>{ const nav=$('#mobileNav'); const open=nav.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',String(open)); });
+/* Theme toggle — animated background change like the reference video:
+   the new theme's background wipes down the page from the top.
+   Uses startViewTransition where available (animated by the
+   ::view-transition CSS above), falls back to a smooth colour fade,
+   and swaps instantly when the user prefers reduced motion. */
+$('#themeBtn').addEventListener('click',()=>{
+  const el=document.documentElement;
+  const next = el.dataset.theme==='dark' ? 'light' : 'dark';
+  const apply = ()=>{ el.dataset.theme = next; };
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduce){ apply(); return; }
+  if(typeof document.startViewTransition==='function'){
+    try{ document.startViewTransition(apply); return; }catch(err){ /* fall through to fade */ }
+  }
+  el.classList.add('theme-fade');
+  apply();
+  setTimeout(()=>el.classList.remove('theme-fade'),600);
+});
+
+/* Experience collapse — mirrors the reference's expandable entries. */
+function toggleExp(btn){
+  const art = btn.closest('.exp');
+  const collapsed = art.classList.toggle('collapsed');
+  btn.setAttribute('aria-expanded', String(!collapsed));
+}
+
+/* Skills — flat pill wrap with a small brand-coloured mark per skill,
+   like the reference. Colours are the tools' own brand colours. */
+const SKILL_COLORS = { "TypeScript":"#3178C6","JavaScript":"#C7A008","React":"#0891B2","Next.js":"#111110","Tailwind CSS":"#06B6D4","Redux":"#764ABC","Framer Motion":"#E93D82","TanStack React Query":"#FF4154","Express.js":"#6B7280","Node.js":"#339933","REST APIs":"#6B7280","PostgreSQL":"#4169E1","MongoDB":"#47A248","Jest":"#C21325","Playwright":"#2EAD33","API Testing":"#6B7280","Automated Testing":"#6B7280","Git":"#F05032","GitHub":"#111110","Postman":"#FF6C37","Firebase":"#DD8A00","Stripe":"#635BFF","DBeaver":"#8A6D3B","Vercel":"#111110","Netlify":"#00AD9F","Linux / Ubuntu":"#E95420" };
+function skillPillHTML(name){
+  const c = SKILL_COLORS[name] || '#9C9C94';
+  return `<span class="skill-pill"><span class="sdot" style="background:${c}" aria-hidden="true"></span>${esc(name)}</span>`;
+}
+
+/* GitHub contribution heatmap — rendered from the real baked snapshot
+   in DATA.github (see its comment). Column-major: weeks × Sun–Sat. */
+function renderGithub(){
+  const g = DATA.github; if(!g) return;
+  const start = new Date(g.start+'T00:00:00');
+  const weeks = Math.ceil(g.scores.length/7);
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  /* Month label candidates: the first week column of each new month.
+     The range starts Nov 30, so "Nov" (week 0) and "Dec" (week 1)
+     would sit one column apart and print on top of each other —
+     when two candidates land within 4 weeks, the earlier one is a
+     partial-month stub and is dropped. Labels are positioned as a
+     percentage of the fluid grid width, over their own column. */
+  const labelWeeks = [];
+  { let lastMonth=-1;
+    for(let w=0; w<weeks; w++){
+      const first = new Date(start); first.setDate(first.getDate()+w*7);
+      const m = first.getMonth();
+      if(m!==lastMonth) labelWeeks.push({w:w, name:monthNames[m]});
+      lastMonth = m;
+    }
+  }
+  const keptLabels = labelWeeks.filter((l,i)=> i===labelWeeks.length-1 || labelWeeks[i+1].w - l.w >= 4);
+  const months = keptLabels.map(l=>`<span style="left:${(l.w/weeks*100).toFixed(2)}%">${l.name}</span>`).join('');
+  let cols='', total=0;
+  for(let w=0; w<weeks; w++){
+    let cells='';
+    for(let r=0; r<7; r++){
+      const i = w*7+r;
+      if(i>=g.scores.length){ cells += '<span class="gh-cell empty"></span>'; continue; }
+      const s = +g.scores[i]; total += s;
+      const d = new Date(start); d.setDate(d.getDate()+i);
+      const lvl = s===0?0 : s===1?1 : s===2?2 : s===3?3 : 4;
+      const label = d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+      cells += `<span class="gh-cell l${lvl}" title="${s} contribution${s===1?'':'s'} on ${label}"></span>`;
+    }
+    cols += `<div class="gh-col">${cells}</div>`;
+  }
+  $('#ghMonths').innerHTML = months;
+  $('#ghGrid').innerHTML = cols;
+  $('#ghTotal').textContent = total + ' contributions in the last year';
+}
+
+async function renderDetail(slug){
+  const p = await getProjectBySlug(slug);
+  if(!p){ showView('projects'); return; }
+  state.slug=slug; state.view='detail';
+  const all = await getProjects();
+  const idx = all.findIndex(x=>x.slug===slug);
+  const prev = all[(idx-1+all.length)%all.length], next = all[(idx+1)%all.length];
+  $('#detailContent').innerHTML = `
+    <div class="detail-head">
+      <div class="detail-meta"><span class="tag">${esc(p.category)}</span><span class="tag">${statusLabel(p)}</span>${p.featured?'<span class="tag">Featured</span>':''}</div>
+      <h1>${esc(p.title)}</h1>
+      <p class="lead">${esc(p.shortDescription)}</p>
+      <div class="proj-links" style="margin-top:14px;font-size:14.5px">${p.liveUrl?`<a href="${esc(p.liveUrl)}" target="_blank" rel="noreferrer noopener">Live demo ↗</a>`:''}<a href="${esc(p.githubUrl)}" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+    </div>
+    <div class="proj-visual detail-visual" style="cursor:default">${mockHTML(p,true)}</div>
+    <div class="detail-sec"><h3>Overview</h3><p>${esc(p.fullDescription)}</p><p>Built in the role of <strong>${esc(p.role)}</strong>, with a focus on clean architecture, typed data and testable code.</p></div>
+    <div class="detail-sec"><h3>My contributions</h3><ul>${p.contributions.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+    <div class="detail-sec"><h3>Project details</h3>
+      <div class="spec-rows">
+        <div class="spec-row"><span>Role</span><span>${esc(p.role)}</span></div>
+        <div class="spec-row"><span>Category</span><span>${esc(p.category)}</span></div>
+        <div class="spec-row"><span>Status</span><span>${statusLabel(p)}</span></div>
+        <div class="spec-row"><span>Last updated</span><span>${esc(p.updatedAt)}</span></div>
+        <div class="spec-row"><span>Slug</span><span style="font-family:var(--font-mono);font-size:12.5px">/projects/${esc(p.slug)}</span></div>
+      </div>
+    </div>
+    <div class="detail-sec"><h3>Technologies</h3><div class="tag-row" style="margin-top:0">${p.technologies.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+    <div class="detail-nav">
+      <a href="#/projects/${esc(prev.slug)}" data-nav>← ${esc(prev.title)}</a>
+      <a href="#/projects/${esc(next.slug)}" data-nav>${esc(next.title)} →</a>
+    </div>`;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('#view-detail').classList.add('active');
+  jumpTop();
+}
+
+/* ---------- Work page (/work) — every experience, fully expanded ----------
+   Renders from the same central getExperiences() data as the home
+   Experience section; nothing is duplicated. */
+async function renderWorkPage(){
+  const exps = await getExperiences();
+  $('#workList').innerHTML = exps.map(e=>`<article class="exp">
+    <div class="exp-top"><span class="exp-company">${esc(e.company)}${/Present/.test(e.period)?'<span class="present-pill"><i></i>Present</span>':''}</span><span class="exp-date">${esc(e.period)}</span></div>
+    <div class="exp-sub"><span class="exp-role">${esc(e.role)}${e.type?' · '+esc(e.type):''}</span>${e.location?`<span class="exp-loc">${esc(e.location)}</span>`:''}</div>
+    <p class="exp-summary">${esc(e.summary)}</p>
+    <ul class="exp-list">${e.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+    <div class="tag-row">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  </article>`).join('');
+}
+
+/* ---------- Projects page + filters ---------- */
+async function renderProjectsPage(){
+  const projects = await getProjects();
+  const cats = ['All',...new Set(projects.map(p=>p.category))];
+  const techs = ['All',...new Set(projects.flatMap(p=>p.technologies))];
+  $('#catFilters').innerHTML = cats.map(c=>`<button class="filter-btn ${state.cat===c?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');
+  $('#techFilters').innerHTML = techs.map(t=>`<button class="filter-btn ${state.tech===t?'active':''}" onclick="setTech('${esc(t)}')">${esc(t)}</button>`).join('');
+  const filtered = projects.filter(p=>(state.cat==='All'||p.category===state.cat)&&(state.tech==='All'||p.technologies.includes(state.tech)));
+  $('#allProjectsGrid').innerHTML = filtered.map(projectCardHTML).join('');
+  $('#resultCount').textContent = filtered.length + (filtered.length===1?' project':' projects') + (state.cat!=='All'||state.tech!=='All' ? ' matching your filters' : '');
+  $('#emptyState').style.display = filtered.length? 'none':'block';
+  $('#allProjectsGrid').style.display = filtered.length? 'grid':'none';
+}
+function setCat(c){ state.cat=c; renderProjectsPage(); }
+function setTech(t){ state.tech=t; renderProjectsPage(); }
+function resetFilters(){ state.cat='All'; state.tech='All'; renderProjectsPage(); }
+
+/* ---------- Render home from services ---------- */
+(async function init(){
+  const [profile, featured, skills, exps, links, education, posts] = await Promise.all([getProfile(), getFeaturedProjects(), getSkills(), getExperiences(), getSocialLinks(), getEducation(), getBlogPosts()]);
+  /* Hero name in the reference's treatment: the leading name in
+     italic gradient serif, the family name in plain dark serif.
+     Built from profile.name so it stays data-driven. */
+  (function(){
+    const parts = String(profile.name).trim().split(/\s+/);
+    const lead = parts.slice(0,-1).join(' ') || profile.name;
+    const last = parts.length>1 ? parts[parts.length-1] : '';
+    $('#heroName').innerHTML = `<span class="name-grad">${esc(lead)}</span>${last?' '+esc(last):''}`;
+  })();
+  /* Hero intro rotator — per-character blur transition, matched to
+     the reference video frame by frame: the line holds, then a blur
+     wave sweeps left to right — at each character position the old
+     letter blurs and fades out while the new phrase's letter blurs
+     in behind it, staggered ~20ms per character, until the whole
+     new line is sharp. Phrases come from profile.rotatingRoles
+     (central data, editable via the future admin). Reduced-motion
+     users keep the static title; the loop pauses in hidden tabs. */
+  (function startHeroRotator(){
+    const el = document.getElementById('heroRoleText');
+    const wrap = el ? el.parentElement : null;
+    const phrases = (profile.rotatingRoles && profile.rotatingRoles.length>1) ? profile.rotatingRoles : null;
+    if(!el || !wrap || !phrases) return;
+    const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if(reduce){ el.textContent = phrases[0]; return; }
+    const CHAR_MS = 240; // each character's own blur cross-fade
+    function staggerFor(len){ return Math.max(12, Math.min(20, Math.round(400/Math.max(len,1)))); }
+    function fillChars(layer, phrase, hidden, delayOffset){
+      const stag = staggerFor(phrase.length);
+      layer.innerHTML = '';
+      Array.from(phrase).forEach((ch, idx)=>{
+        const s = document.createElement('span');
+        s.className = 'hero-char' + (hidden ? ' is-hidden' : '');
+        s.textContent = (ch === ' ') ? '\u00A0' : ch;
+        s.style.transitionDelay = (delayOffset + idx*stag) + 'ms';
+        layer.appendChild(s);
+      });
+      return stag;
+    }
+    let i = 0;
+    fillChars(el, phrases[0], false, 0);
+    function swap(){
+      if(document.hidden){ schedule(); return; }
+      const oldPhrase = phrases[i];
+      i = (i+1) % phrases.length;
+      const newPhrase = phrases[i];
+      const len = Math.max(oldPhrase.length, newPhrase.length);
+      const stag = staggerFor(len);
+      /* Outgoing phrase becomes an absolute overlay so the incoming
+         phrase can take its place in flow underneath it. */
+      const oldLayer = document.createElement('span');
+      oldLayer.className = 'hero-role-text role-layer-old';
+      oldLayer.setAttribute('aria-hidden','true');
+      fillChars(oldLayer, oldPhrase, false, 0);
+      wrap.appendChild(oldLayer);
+      /* Incoming phrase starts fully blurred/transparent. */
+      fillChars(el, newPhrase, true, 70);
+      /* Next frame: old letters blur out, new letters blur in —
+         same left-to-right stagger, new wave offset slightly behind. */
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        oldLayer.querySelectorAll('.hero-char').forEach(c=>c.classList.add('is-hidden'));
+        el.querySelectorAll('.hero-char').forEach(c=>c.classList.remove('is-hidden'));
+      }));
+      const total = 70 + len*stag + CHAR_MS + 80;
+      setTimeout(()=>{ oldLayer.remove(); el.querySelectorAll('.hero-char').forEach(c=>{ c.style.transitionDelay='0ms'; }); }, total);
+      schedule();
+    }
+    let timer = null;
+    function schedule(){ clearTimeout(timer); timer = setTimeout(swap, 2300); }
+    schedule();
+  })();
+  $('#heroIntro').innerHTML = profile.intro.map(p=>`<p>${p}</p>`).join('');
+  /* Hero pills: no Email pill — the address is already in the hero
+     copy above, so X / Twitter takes its place (GitHub, LinkedIn,
+     Fiverr, X / Twitter). */
+  $('#heroSocials').innerHTML = links.filter(l=>l.id!=='email').map(socialPillHTML).join('');
+  renderGithub();
+  $('#expList').innerHTML = exps.map((e,i)=>`<article class="exp${i===0?'':' collapsed'}">
+    <button class="exp-head" aria-expanded="${i===0}" onclick="toggleExp(this)">
+      <span class="exp-top"><span class="exp-company">${esc(e.company)}${/Present/.test(e.period)?'<span class="present-pill"><i></i>Present</span>':''}</span><span class="exp-date">${esc(e.period)}<span class="chev" aria-hidden="true">⌃</span></span></span>
+      <span class="exp-sub"><span class="exp-role">${esc(e.role)}${e.type?' · '+esc(e.type):''}</span>${e.location?`<span class="exp-loc">${esc(e.location)}</span>`:''}</span>
+    </button>
+    <div class="exp-body">
+      <p class="exp-summary">${esc(e.summary)}</p>
+      <ul class="exp-list">${e.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+      <div class="tag-row">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    </div>
+  </article>`).join('');
+  $('#featuredGrid').innerHTML = featured.map(projectCardHTML).join('');
+  $('#skillsList').innerHTML = skills.flatMap(g=>g.items).map(skillPillHTML).join('');
+  $('#skillsExtra').innerHTML = DATA.skillsExtra.map(skillPillHTML).join('');
+  $('#skillsToggle').addEventListener('click',()=>{
+    const ex = $('#skillsExtra'); const show = ex.hidden;
+    ex.hidden = !show;
+    $('#skillsToggle').textContent = show ? 'Show less ↗' : 'View all ↗';
+    $('#skillsToggle').setAttribute('aria-expanded', String(show));
+  });
+  $('#aboutBody').innerHTML = profile.about.map(p=>`<p>${esc(p)}</p>`).join('');
+  $('#focusTags').innerHTML = profile.focus.map(f=>`<span class="tag">${esc(f)}</span>`).join('');
+  $('#qaList').innerHTML = DATA.qa.map(q=>`<div class="plain-item"><b>${esc(q[0])}</b><p style="margin-top:4px">${esc(q[1])}</p></div>`).join('');
+  $('#eduList').innerHTML = education.map(e=>`<div class="plain-item"><b>${esc(e.title)}</b><div class="sub">${esc(e.institution)} · ${esc(e.period)}</div><p>${esc(e.description)}</p></div>`).join('');
+  $('#blogArea').innerHTML = posts.length
+    ? posts.map(post=>`<article class="blog-item"><div><h3>${esc(post.title)}</h3><p>${esc(post.excerpt||'')}</p><div class="blog-meta">${esc(post.date||'')}${post.readTime?' · '+esc(post.readTime):''}</div></div><span class="proj-arrow" aria-hidden="true">↗</span></article>`).join('')
+    : `<div class="blog-empty"><p>Nothing published yet — notes on full-stack development, testing and lessons from real projects will appear here once the blog is connected.</p></div>`;
+  /* Contact list keeps Email as a contact row (and excludes the X
+     social pill, which has no contact URL yet). */
+  $('#contactLinks').innerHTML = links.filter(l=>l.id!=='x').map(l=>{
+    const icon = `<span class="contact-icon">${socialIconHTML(l)}</span>`;
+    return l.href ? `<a class="contact-link" href="${esc(l.href)}" ${l.href.indexOf('mailto:')===0?'':'target="_blank" rel="noreferrer noopener"'} aria-label="${esc(l.label)}"><span class="left">${icon}<span><b>${esc(l.label)}</b><span class="val">${esc(l.value)} — ${esc(l.note)}</span></span></span><span class="contact-arrow">↗</span></a>` : `<div class="contact-link"><span class="left">${icon}<span><b>${esc(l.label)}</b><span class="val">${esc(l.value)} — ${esc(l.note)}</span></span></span><span class="contact-arrow" aria-hidden="true">↗</span></div>`;
+  }).join('');
+  /* Footer icons match the hero pills: X / Twitter instead of Email. */
+  $('#footerSocials').innerHTML = links.filter(l=>l.id!=='email').map(socialButtonHTML).join('');
+  updateMailto();
+  /* Honor the URL the page was opened with (#/work, #/projects/<slug>,
+     #about, …) — deep links and refreshes land where they should. */
+  routeFromHash();
+})();
+
+/* ---------- Contact form (demo validation only) ---------- */
+function updateMailto(){
+  const n=$('#cf-name')?.value||'', s=$('#cf-subject')?.value||'Portfolio enquiry', m=$('#cf-msg')?.value||'';
+  const emailLink = DATA.socialLinks.find(l=>l.id==='email');
+  const addr = emailLink && emailLink.href.indexOf('mailto:')===0 ? emailLink.href.slice(7) : '';
+  $('#mailtoBtn').href = `mailto:${addr}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(m+'\n\n— '+n)}`;
+}
+['cf-name','cf-email','cf-subject','cf-msg'].forEach(id=>document.getElementById(id)?.addEventListener('input',updateMailto));
+$('#contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=$('#cf-name').value.trim(), email=$('#cf-email').value.trim(), subj=$('#cf-subject').value.trim(), msg=$('#cf-msg').value.trim();
+  const okName=name.length>=2, okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), okSubj=subj.length>=3, okMsg=msg.length>=20;
+  $('#err-name').classList.toggle('show',!okName); $('#err-email').classList.toggle('show',!okEmail);
+  $('#err-subject').classList.toggle('show',!okSubj); $('#err-msg').classList.toggle('show',!okMsg);
+  const success = okName&&okEmail&&okSubj&&okMsg;
+  $('#formSuccess').classList.toggle('show',success);
+  if(success) $('#formSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
