@@ -2,8 +2,11 @@ import type { Project } from "@/types/project";
 
 // The 3 resume projects ONLY. No Power Tools, ReallyBrief, TaskFlow or
 // E2E Starter anywhere — they were removed Dec 3, 2026 per Shawon.
-// Thumbnails are the staged public files: plain real-site screenshots
-// (*-thumb.jpg) on cards, banners as detail heroes.
+// Card images are the polished banners (project.thumbnail), filling the
+// frame panel; banners are also the detail heroes. Plain real-site
+// screenshots (/projects/<slug>.png, 1280×800) are the Showcase images
+// on detail pages. The *-thumb.jpg files stay staged in public/ but are
+// currently unused.
 export const projects: Project[] = [
   {
     "id": "p1",
@@ -108,12 +111,6 @@ export const projects: Project[] = [
 
 export const LIVE_PROJECT_SLUGS = ['archiconnect-academy', 'archiconnect-store', 'zerofin'] as const;
 export const VISIT_PROJECT_SLUGS = ['archiconnect-academy', 'archiconnect-store', 'zerofin'] as const;
-
-export const HOME_SHOTS: Record<string, string> = {
-  "archiconnect-academy": "/projects/archiconnect-academy-thumb.jpg",
-  "archiconnect-store": "/projects/archiconnect-store-thumb.jpg",
-  "zerofin": "/projects/zerofin-thumb.jpg",
-};
 
 export function statusLabel(p: Project): "Live" | "Archived" {
   return (LIVE_PROJECT_SLUGS as readonly string[]).includes(p.slug) ? "Live" : "Archived";

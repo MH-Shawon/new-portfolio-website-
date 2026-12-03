@@ -354,6 +354,11 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
 
 .hproj-shot{position:absolute;left:15.91%;top:25.7%;width:82.95%;border-radius:10px 0 0 0;z-index:1}
 
+/* Banner card image — fills the whole panel area (same inset as
+   .hproj-panel), so the full banner is visible; the grey panel is
+   covered by the banner. */
+.hproj-shot-wrap{position:absolute;left:2.42%;right:2.42%;top:3.97%;bottom:3.97%;border-radius:18px;overflow:hidden;z-index:1}
+
 .hproj-frame .mock{width:100%;margin:0;min-height:210px}
 
 .hproj-pill{position:absolute;top:20px;right:24px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:28px;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;box-sizing:border-box}

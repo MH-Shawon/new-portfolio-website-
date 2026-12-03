@@ -17,7 +17,7 @@ export interface Project {
   featured: boolean; // true for all three
   createdAt: string; // "2025-07-01"
   updatedAt: string; // "2026-08-15"
-  thumbnail: string; // /projects/<slug>-banner.* (detail hero + Showcase)
+  thumbnail: string; // /projects/<slug>-banner.* (card image + detail hero)
   thumbnailAlt: string;
-  homeShot: string; // /projects/<slug>-thumb.jpg (framed card)
+  homeShot: string; // /projects/<slug>-thumb.jpg (staged plain screenshot, currently unused)
 }

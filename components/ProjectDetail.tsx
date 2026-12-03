@@ -9,6 +9,14 @@ import { MockPreview } from "@/components/MockPreview";
 
 const CANONICAL_BASE = "https://mohsin-hossain-portfolio.vercel.app";
 
+// Plain real-site screenshots (1280×800 captures) for the Showcase.
+// The hero above is the polished banner; the Showcase shows the real site.
+const SHOWCASE_SHOTS: Record<string, string> = {
+  "archiconnect-academy": "/projects/archiconnect-academy.png",
+  "archiconnect-store": "/projects/archiconnect-store.png",
+  zerofin: "/projects/zerofin.png",
+};
+
 function CopyLinkButton({ slug }: { slug: string }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -82,13 +90,14 @@ export default function ProjectDetail({
 
   const domain = projectDomain(project);
   const label = statusLabel(project);
+  const showcaseShot = SHOWCASE_SHOTS[project.slug];
   const hasVisit =
     (VISIT_PROJECT_SLUGS as readonly string[]).includes(project.slug) &&
     Boolean(project.liveUrl) &&
     Boolean(domain);
   const hasShowcase =
     (VISIT_PROJECT_SLUGS as readonly string[]).includes(project.slug) &&
-    Boolean(project.thumbnail);
+    Boolean(showcaseShot);
 
   const sections = useMemo(
     () => [
@@ -220,7 +229,7 @@ export default function ProjectDetail({
               </ul>
             </section>
           )}
-          {hasShowcase && (
+          {hasShowcase && showcaseShot && (
             <section id="pd-showcase">
               <h2>Showcase</h2>
               <div className="pd-showcase">
@@ -232,11 +241,11 @@ export default function ProjectDetail({
                     aria-label={`Open the ${project.title} screenshot larger`}
                   >
                     <Image
-                      src={project.thumbnail}
-                      alt={project.thumbnailAlt || project.title}
+                      src={showcaseShot}
+                      alt={`${project.title} — screenshot of the live site`}
                       loading="lazy"
-                      width={960}
-                      height={600}
+                      width={1280}
+                      height={800}
                     />
                   </button>
                   <figcaption className="pd-cap">
@@ -265,21 +274,23 @@ export default function ProjectDetail({
           Next →
         </Link>
       </div>
-      <div
-        className={`pd-lightbox${lightbox ? " open" : ""}`}
-        id="pdLightbox"
-        onClick={() => setLightbox(false)}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Screenshot enlarged"
-      >
-        <Image
-          src={project.thumbnail}
-          alt={project.thumbnailAlt || project.title}
-          width={960}
-          height={600}
-        />
-      </div>
+      {showcaseShot && (
+        <div
+          className={`pd-lightbox${lightbox ? " open" : ""}`}
+          id="pdLightbox"
+          onClick={() => setLightbox(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Screenshot enlarged"
+        >
+          <Image
+            src={showcaseShot}
+            alt={`${project.title} — screenshot of the live site`}
+            width={1280}
+            height={800}
+          />
+        </div>
+      )}
     </>
   );
 }
