@@ -1,0 +1,23 @@
+export type ProjectStatus = "Published"; // only value in use; the pill label is derived
+
+export interface Project {
+  id: string; // "p1" | "p6" | "p7" — kept verbatim, do not renumber
+  slug: "archiconnect-academy" | "archiconnect-store" | "zerofin";
+  title: string;
+  category: string;
+  status: ProjectStatus;
+  archived: boolean; // false for all three
+  shortDescription: string; // card
+  fullDescription: string; // detail Overview + CV
+  technologies: string[]; // in order
+  role: string;
+  contributions: string[]; // in order
+  liveUrl: string;
+  githubUrl: ""; // always "" — client work with private code; never render a GitHub button
+  featured: boolean; // true for all three
+  createdAt: string; // "2025-07-01"
+  updatedAt: string; // "2026-08-15"
+  thumbnail: string; // /projects/<slug>-banner.* (detail hero + Showcase)
+  thumbnailAlt: string;
+  homeShot: string; // /projects/<slug>-thumb.jpg (framed card)
+}

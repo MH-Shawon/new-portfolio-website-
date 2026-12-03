@@ -1,0 +1,971 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fonts: Inter + JetBrains Mono via next/font/google (see app/layout.tsx).
+   --font-serif aliases the sans stack site-wide — no serif type anywhere. */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Ported from the single-file source (Dec 3, 2026), adapted to the
+   class-based dark-mode strategy: the toggle adds/removes the `dark`
+   class on <html> (see components/ThemeToggle + the before-paint init
+   script in app/layout.tsx). Dead styles the spec lists in §10
+   (contact form, filters, legacy card/detail rules, about/empty-box/
+   plain-list, .cv-sec-title/.cv-strengths/.cv-github-line/
+   .cv-exp-summary) are omitted. */
+
+:root{
+  /* Plain white page in the style of parthoroy.com: white ground,
+     deep slate ink, white cards with soft diffuse shadows. Serif
+     display type is gone site-wide — --font-serif now aliases the
+     sans stack, so every former serif heading renders in sans. */
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F4F6F8; --soft2:#E2EAF0;
+  --ink:#15242F; --ink2:#3D5263; --muted:#61798A; --faint:#93A7B5;
+  --line:#E1E8ED; --dash:#D1D1D1;
+  --teal:#0E7FA8; --accent1:#17A8D8; --accent2:#2E7FC2;
+  --shadow:0 18px 42px rgba(31,58,78,.09); --shadow-sm:0 8px 22px rgba(31,58,78,.07);
+  --green:#177245; --green-bg:#E7F8EE;
+  --amber:#9A6A12; --amber-bg:#FEF3C7;
+  --rose:#C81E1E; --rose-bg:#FDE8E8;
+  --gh0:#E3EBEF; --gh1:#9BE9A8; --gh2:#40C463; --gh3:#30A14E; --gh4:#216E39;
+  color-scheme:light;
+}
+
+:root.dark{
+  --bg:#0C141B; --surface:#121E28; --soft:#182635; --soft2:#22364A;
+  --ink:#EAF2F7; --ink2:#BCCEDA; --muted:#8CA2B2; --faint:#5F7688;
+  --line:#21313F; --dash:#D1D1D1;
+  --shadow:0 18px 42px rgba(0,0,0,.38); --shadow-sm:0 8px 22px rgba(0,0,0,.3);
+  --green:#5FBF85; --green-bg:#17301F;
+  --amber:#D9A94A; --amber-bg:#33290F;
+  --rose:#F08A8A; --rose-bg:#3A1D1D;
+  --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light){
+    --bg:#0C141B; --surface:#121E28; --soft:#182635; --soft2:#22364A;
+    --ink:#EAF2F7; --ink2:#BCCEDA; --muted:#8CA2B2; --faint:#5F7688;
+    --line:#21313F; --dash:#D1D1D1;
+    --shadow:0 18px 42px rgba(0,0,0,.38); --shadow-sm:0 8px 22px rgba(0,0,0,.3);
+    --green:#5FBF85; --green-bg:#17301F;
+    --amber:#D9A94A; --amber-bg:#33290F;
+    --rose:#F08A8A; --rose-bg:#3A1D1D;
+    --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+    color-scheme:dark;
+  }}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth;overflow-x:clip}
+
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px}
+
+a{color:inherit;text-decoration:none}
+
+button{font-family:inherit;cursor:pointer}
+
+img{max-width:100%;display:block}
+
+::selection{background:var(--ink);color:var(--bg)}
+
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+
+
+/* ---------- Layout ---------- */
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* Section dividers — identical to parthoroy.com (measured Dec 3, 2026):
+   1px thick, #D1D1D1 in both themes (var(--dash)), dashes exactly 5px
+   with exactly 5px gaps, spanning the full content column. A repeating
+   gradient is used instead of border-style:dashed so the dash/gap
+   lengths are exact in every browser. */
+.divider{border:0;height:1px;margin:0;background-color:transparent;background-image:linear-gradient(to right,var(--dash) 0 5px,transparent 5px 10px);background-size:10px 1px;background-repeat:repeat-x}
+
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px)}
+
+.header-inner{max-width:900px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-weight:500;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#FFFFFF;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px rgba(23,168,216,.35)}
+
+.logo-mark svg{width:17px;height:17px;display:block}
+
+.nav{display:flex;gap:2px;align-items:center}
+
+.nav a,.nav button{padding:8px 11px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:8px}
+
+.nav a:hover,.nav button:hover{color:var(--ink);background:var(--soft)}
+
+.theme-btn{width:36px;height:36px;padding:0;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+
+.theme-btn:hover{color:var(--ink);background:var(--soft)}
+
+.theme-btn svg{width:17px;height:17px;display:block}
+
+.theme-btn .sun{display:none}
+
+:root.dark .theme-btn .sun{display:block}
+
+:root.dark .theme-btn .moon{display:none}
+
+.theme-btn svg{transition:transform .35s ease}
+
+.theme-btn:active svg{transform:rotate(35deg) scale(.92)}
+
+/* Theme change — top-to-bottom background wipe, like the reference:
+   clicking the toggle reveals the new theme sweeping down the page
+   (header first, then content) instead of an instant swap.
+   Primary path uses the View Transitions API; the .theme-fade class
+   below is the fallback colour cross-fade for browsers without it. */
+::view-transition-old(root){animation:none;z-index:0}
+
+::view-transition-new(root){animation:theme-wipe .55s cubic-bezier(.4,0,.2,1) both;z-index:1}
+
+@keyframes theme-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .5s ease,color .5s ease,border-color .5s ease,fill .5s ease,stroke .5s ease !important}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+.menu-btn{display:none;background:none;border:0;font-size:14.5px;font-weight:500;color:var(--ink2);padding:8px 4px;min-height:44px}
+
+.mobile-nav{display:none;padding:4px 24px 16px;max-width:900px;margin:0 auto}
+
+.mobile-nav.open{display:block}
+
+.mobile-nav a{display:block;padding:11px 2px;font-size:15px;font-weight:500;color:var(--ink2);border-top:1px solid var(--line)}
+
+.mobile-nav a:first-child{border-top:0}
+
+
+/* ---------- Hero — text-only hero in the style of parthoroy.com:
+   a plain white band (var(--surface)), a narrow sans-serif column,
+   bold name, grey rotating-role line, three paragraphs with bold
+   highlights, then small flat social pills. No eyebrow, no serif
+   display type, no buttons. ---------- */
+.hero-band{background:var(--surface)}
+
+.hero{padding-top:60px;padding-bottom:64px}
+
+.hero-col{max-width:640px}
+
+.hero h1{font-family:var(--font-sans);font-size:40px;line-height:1.15;letter-spacing:-0.02em;font-weight:700;color:var(--ink);margin:0}
+
+.hero-role{color:var(--muted);font-family:var(--font-sans);font-size:17px;letter-spacing:0;text-transform:none;margin:8px 0 0;font-weight:400}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.hero-role-rotator{position:relative;display:inline-block;min-height:1.6em;vertical-align:top;max-width:100%}
+
+.hero-role-text{display:inline-block}
+
+/* Per-character blur transition — like the reference video: when the
+   line changes, each character blurs out and the next phrase's
+   character blurs in at the same position, staggered left to right,
+   so a soft blur wave sweeps across the line. Delays are set inline
+   per character by the rotator script. */
+.hero-char{display:inline-block;white-space:pre;transition:opacity .24s ease,filter .24s ease;will-change:opacity,filter}
+
+.hero-char.is-hidden{opacity:0;filter:blur(8px)}
+
+.role-layer-old{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap}
+
+.hero-body{margin-top:28px;display:grid;gap:22px}
+
+.hero-body p{margin:0;color:var(--ink2);font-size:16px;line-height:28px}
+
+.hero-body p strong{color:var(--ink);font-weight:600}
+
+.hero-body a.mail-link{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-style:wavy;text-decoration-color:var(--faint);text-underline-offset:4px;overflow-wrap:anywhere}
+
+.copy-email-btn{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:2px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);vertical-align:-7px;transition:background .15s ease,color .15s ease}
+
+.copy-email-btn:hover{background:var(--soft);color:var(--ink)}
+
+.copy-email-btn svg{width:15px;height:15px;display:block}
+
+.copy-feedback{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:600;color:var(--green);opacity:0;transition:opacity .2s ease;vertical-align:baseline}
+
+.copy-feedback.show{opacity:1}
+
+.social-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+
+.social-pill{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--soft);border:1px solid transparent;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--ink2);transition:background .15s ease,color .15s ease;min-height:36px}
+
+.social-pill svg{width:15px;height:15px;display:block;flex-shrink:0}
+
+.social-pill[data-brand="linkedin"] svg{color:#0A66C2}
+
+.social-pill[data-brand="github"] svg,.social-pill[data-brand="x"] svg{color:var(--ink)}
+
+a.social-pill:hover{background:var(--soft2);color:var(--ink)}
+
+.social-pill.is-placeholder{opacity:.55;cursor:default}
+
+.social-pill::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:60}
+
+.social-pill:hover::after,.social-pill:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* ---------- Sections ---------- */
+/* Section headings in the style of parthoroy.com: a bold black
+   sans-serif title at a modest size, left-aligned, with a small
+   grey link at the same baseline on the right. No numbering, no
+   serif, no accent colour. Each section is preceded by a light-grey
+   dashed divider (the .divider rules between sections) with the
+   sections' own padding giving generous white space around it. */
+.section{padding-top:58px;padding-bottom:62px;scroll-margin-top:76px}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+
+.sec-head h2{font-family:var(--font-sans);font-size:20px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;margin:0;color:var(--ink)}
+
+.view-all{font-family:var(--font-sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500;background:none;border:0;padding:6px 0;white-space:nowrap}
+
+.view-all:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Inline ↗ after a link's text, in the link's own colour and size,
+   with a ~5px gap — the reference's external-link arrow style. */
+.arr{display:inline-block;margin-left:5px}
+
+.sec-note{color:var(--muted);font-size:16px;margin:0 0 6px;max-width:620px;line-height:28px}
+
+
+/* ---------- Experience ---------- */
+/* The whole experience list sits in one large white card, like the
+   reference's record list: rows divided by hairlines inside it. */
+#expList,#workList{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px;margin-top:20px}
+
+.exp{padding:24px 0 14px}
+
+.exp + .exp{border-top:1px solid var(--line)}
+
+.exp-head{display:block;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+
+.exp-head .exp-top,.exp-head .exp-sub{display:flex}
+
+.chev{display:inline-block;margin-left:8px;color:var(--faint);font-size:13px;transition:transform .18s ease;vertical-align:2px}
+
+.exp.collapsed .exp-body{display:none}
+
+.exp.collapsed .chev{transform:rotate(180deg)}
+
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+
+.exp-company{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:0;display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+
+.present-pill{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+
+.present-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+
+.exp-date{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+
+.exp-sub{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:2px}
+
+.exp-role{font-size:15px;color:var(--ink2)}
+
+.exp-loc{font-size:14px;color:var(--muted)}
+
+.exp-summary{color:var(--muted);font-size:16px;margin:12px 0 0;line-height:28px}
+
+.exp-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+
+.exp-list li{position:relative;padding-left:19px;color:var(--ink2);font-size:16px;line-height:28px}
+
+.exp-list li::before{content:"";position:absolute;left:1px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--soft2)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+
+.tag.mono{font-family:var(--font-mono);font-size:11px}
+
+.proj{display:block;min-width:0;max-width:100%}
+
+/* Status pill — identical component everywhere it appears (home
+   cards and listing cards use .hproj-pill below; project detail
+   pages use this .status-badge beside the H1). Both match
+   parthoroy.com's pill exactly, measured live Dec 3, 2026 on a
+   real phone (443px viewport): 28px high, 14px radius (fully
+   rounded), 12px semibold (600) text, 8px dot, 6px dot-to-text
+   gap, 12px horizontal / 6px vertical padding. Live: pale mint
+   #DCFCE7 background, dark green #166534 text, bright green
+   #22C55E dot. Archived: same size and shape, light-grey #E5E7EB
+   background, dark-grey #374151 text, grey #6B7280 dot. Colours
+   are fixed hex (not theme variables) so the pill is identical
+   in light and dark themes, exactly like the card pill. */
+.status-badge{position:absolute;top:20px;right:24px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:28px;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;background:var(--surface);box-sizing:border-box}
+
+.status-badge.static{position:static;box-shadow:none;border:0;flex-shrink:0}
+
+.status-badge i{width:8px;height:8px;border-radius:50%;display:block;flex-shrink:0}
+
+.status-badge.live{background:#DCFCE7;color:#166534}
+
+.status-badge.live i{background:#22C55E}
+
+.status-badge.building{background:var(--amber-bg);color:var(--amber)}
+
+.status-badge.building i{background:var(--amber)}
+
+.status-badge.archived{background:#E5E7EB;color:#374151}
+
+.status-badge.archived i{background:#6B7280}
+
+
+/* ---------- Framed project cards (home grid + Projects listing) ---------- */
+/* parthoroy.com's project card as measured on his live site on a phone
+   (443px viewport, Dec 3, 2026): the screenshot is NOT edge-to-edge. It sits inside
+   a bordered frame — 1px light-grey border, 22px radius, fixed
+   ~1.64:1 ratio (352×214 on mobile, ~312×190 on desktop) — on a
+   light-grey panel inset ~8.5px inside the frame with an 18px radius.
+   The screenshot is pushed down and right inside the panel: 55px of
+   panel above it and 56px to its left, only ~4px at the right and
+   bottom, so its right and bottom edges are clipped by the frame's
+   overflow. Its visible top-left corner is rounded 10px. The status
+   pill sits on the panel at the frame's top-right, 20px below the
+   frame's outer top edge and 24px in from its outer right edge,
+   leaving ~7px of plain grey between the pill's bottom edge and the
+   screenshot's top edge (20 + 28 pill height + 7 gap = 55). Below the frame:
+   a 20px bold title 19px under the frame with the ↗ flush right, and
+   the 16px grey description 13px under the title. Every offset is a
+   percentage of the frame, so the geometry scales unchanged at any
+   width. The Projects listing page uses this same framed card via
+   projectCardHTML, in the same .home-proj-grid layout. */
+.home-proj-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:40px;margin-top:26px}
+
+.hproj-frame{position:relative;aspect-ratio:352/214;border:1px solid #E5E7EB;border-radius:22px;background:#FFFFFF;overflow:hidden}
+
+:root.dark .hproj-frame{border-color:#263646;background:#0C141B}
+@media (prefers-color-scheme: dark) {:root:not(.light) .hproj-frame{border-color:#263646;background:#0C141B}}
+
+.hproj-panel{position:absolute;left:2.42%;right:2.42%;top:3.97%;bottom:3.97%;background:#F3F4F6;border-radius:18px}
+
+:root.dark .hproj-panel{background:#182635}
+@media (prefers-color-scheme: dark) {:root:not(.light) .hproj-panel{background:#182635}}
+
+.hproj-shot{position:absolute;left:15.91%;top:25.7%;width:82.95%;border-radius:10px 0 0 0;z-index:1}
+
+.hproj-frame .mock{width:100%;margin:0;min-height:210px}
+
+.hproj-pill{position:absolute;top:20px;right:24px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:28px;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;box-sizing:border-box}
+
+.hproj-pill i{width:8px;height:8px;border-radius:50%;display:block;flex-shrink:0}
+
+.hproj-pill.live{background:#DCFCE7;color:#166534}
+
+.hproj-pill.live i{background:#22C55E}
+
+.hproj-pill.archived{background:#E5E7EB;color:#374151}
+
+.hproj-pill.archived i{background:#6B7280}
+
+.hproj-title-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:19px;min-width:0}
+
+.hproj-title{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+.hproj:hover .hproj-title{text-decoration:underline;text-underline-offset:3px}
+
+.hproj-arrow{color:var(--ink);font-size:20px;line-height:1.3;flex-shrink:0}
+
+.hproj-desc{color:#6B7280;font-size:16px;line-height:1.55;margin:13px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+:root.dark .hproj-desc{color:#8CA2B2}
+@media (prefers-color-scheme: dark) {:root:not(.light) .hproj-desc{color:#8CA2B2}}
+
+
+/* Project preview mock (kept from previous build, restyled quiet) */
+.mock{border-radius:9px 9px 0 0;background:var(--surface);border:1px solid var(--line);border-bottom:0;overflow:hidden;display:flex;flex-direction:column;min-height:148px;width:92%;margin:0 auto;box-shadow:0 1px 4px rgba(20,20,20,.06)}
+
+.mock-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line)}
+
+.mock-bar i{width:7px;height:7px;border-radius:50%;background:var(--soft2);display:block}
+
+.mock-bar em{margin-left:6px;font-style:normal;font-family:var(--font-mono);font-size:10px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.mock-body{padding:12px;display:grid;gap:9px;flex:1;align-content:start}
+
+.mock-hero{border-radius:6px;background:var(--soft);padding:10px 12px}
+
+.mock-hero b{font-size:13px;line-height:1.25;letter-spacing:-0.01em;display:block;color:var(--ink)}
+
+.mock-hero span{font-size:11px;color:var(--muted)}
+
+.mock-lines{display:grid;gap:6px}
+
+.mock-lines i{display:block;height:6px;border-radius:999px;background:var(--soft)}
+
+.mock-lines i:nth-child(2){width:72%}
+
+.mock-lines i:nth-child(3){width:54%}
+
+.mock-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+.mock-tile{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--surface)}
+
+.mock-tile b{font-size:14px;display:block;line-height:1;color:var(--ink)}
+
+.mock-tile span{font-size:10px;color:var(--muted)}
+
+.back-link{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);background:none;border:0;padding:8px 0;min-height:44px}
+
+#view-projects h1,#view-work h1{font-family:var(--font-serif);font-weight:600}
+
+.back-link:hover{color:var(--ink)}
+
+
+/* ---------- GitHub / Skills / About / Blog ---------- */
+.gh-link{font-family:var(--font-sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500;white-space:nowrap}
+
+.gh-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Heatmap fixed at the reference's exact size, as measured on his
+   live site on a real phone (443px viewport, Dec 3, 2026): the graph
+   is 634px wide at every viewport — 53 week columns on a 12px pitch,
+   cells exactly 10×10px with exactly 2px gaps in both directions
+   (53 × 10px + 52 × 2px = 634px), 7 rows. It never shrinks, scales
+   or reflows: .gh-scroll clips the overflow on the right
+   (overflow:hidden, no scrollbar), so on a phone about 35 columns
+   show and the rest are cut off, exactly like his. Month labels sit
+   in a matching 634px strip above the grid, absolutely positioned
+   over their week's column at the same 12px pitch (set inline by
+   renderGithub) and clip with the graph; a stub label for a partial
+   first month is dropped there so labels never collide. Gaps match
+   his measurements: 40px from the "GitHub" heading to the month
+   labels, 16px from the last heatmap row to the contributions line. */
+#github .sec-head{margin-bottom:40px}
+
+.gh-months{position:relative;height:18px;width:634px;flex:none}
+
+.gh-months span{position:absolute;top:0;font-size:12px;line-height:18px;color:var(--muted);white-space:nowrap}
+
+.gh-grid{display:flex;gap:2px;margin-top:5px;width:634px;flex:none}
+
+.gh-col{flex:none;width:10px;display:flex;flex-direction:column;gap:2px}
+
+.gh-cell{width:10px;height:10px;border-radius:22%;background:var(--gh0);display:block;flex:none}
+
+.gh-cell.l1{background:var(--gh1)}
+.gh-cell.l2{background:var(--gh2)}
+.gh-cell.l3{background:var(--gh3)}
+.gh-cell.l4{background:var(--gh4)}
+
+.gh-cell.empty{background:transparent}
+
+.gh-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+
+.gh-total{font-size:14px;color:var(--muted)}
+
+.gh-legend{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+
+.gh-legend .gh-cell{width:10px;height:10px;border-radius:2.5px}
+
+.gh-note{font-size:12px;color:var(--faint);margin:8px 0 0}
+
+.gh-scroll{overflow:hidden}
+
+.skills-wrap{display:flex;flex-wrap:wrap;gap:9px 10px;margin-top:18px}
+
+#skillsExtra{margin-top:9px}
+
+/* Skill chips — parthoroy.com's exact chip geometry (measured live
+   Dec 3, 2026): 32px high, #F5F5F7 background with no border, 10px
+   radius, ~10px horizontal padding, a 16×16px brand icon with an
+   8px gap to the 14px skill name; chips sit 10px apart with 9px
+   between rows. The light chip with dark text is the site's existing
+   treatment for light pills (cf. the footer Connect pills), so it
+   is kept unchanged in the dark theme and stays readable there. */
+.skill-pill{display:inline-flex;align-items:center;gap:8px;height:32px;background:#F5F5F7;border:0;border-radius:10px;padding:0 10px;font-family:var(--font-sans);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:#1D1D1F;white-space:nowrap}
+
+.skill-pill .skill-ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0}
+
+.skill-pill .skill-ic svg{width:16px;height:16px;display:block}
+
+.blog-item{display:flex;justify-content:space-between;gap:16px;padding:6px 0 2px}
+
+.blog-item h3{font-family:var(--font-serif);font-size:21px;font-weight:600;letter-spacing:0;margin:0}
+
+.blog-item p{color:var(--muted);font-size:16px;line-height:28px;margin:6px 0 0;max-width:540px}
+
+.blog-meta{font-size:13px;color:var(--faint);margin-top:9px}
+
+.blog-empty p{color:var(--muted);font-size:16px;line-height:28px;margin:10px 0 0;max-width:540px}
+
+.quote{padding:72px 20px;text-align:center}
+
+.quote blockquote{margin:0}
+
+.quote p{font-family:var(--font-sans);font-style:italic;font-size:26px;font-weight:500;letter-spacing:0;margin:0;color:var(--ink)}
+
+.quote cite{display:block;font-style:normal;font-size:13.5px;color:var(--muted);margin-top:10px}
+input {width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:400;min-height:44px;box-shadow:var(--shadow-sm)}
+
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-family:var(--font-mono);font-weight:500;font-size:13px;letter-spacing:.03em;border:1px solid transparent;background:linear-gradient(92deg,var(--accent1),var(--accent2));color:#FFFFFF;min-height:46px;box-shadow:0 10px 24px rgba(23,140,205,.32)}
+
+.btn:hover{opacity:.92}
+
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+
+.btn-ghost:hover{border-color:var(--dash);opacity:1}
+
+.detail-nav a,.detail-nav button{background:none;border:0;font-size:14.5px;font-weight:500;color:var(--muted);padding:8px 0;min-height:44px;text-align:left;display:inline-flex;align-items:center}
+
+.detail-nav a:hover,.detail-nav button:hover{color:var(--ink)}
+
+
+/* ---------- Project pages — parthoroy.com structure ----------
+   Listing: 32px H1, grey subtitle, dashed divider, the shared card
+   grid. Detail: breadcrumb row (Projects back link / Copy link),
+   32px title with the status pill beside it, an outlined
+   "Visit <domain> ↗" pill where a verified live link exists, a
+   Role / Stack definition-list meta block, a full-width hero image,
+   a sticky "On this page" sidebar beside the H2 body sections, a
+   Showcase grid for the projects with real site screenshots, and
+   Previous / Next navigation after a dashed divider. */
+.page-h1{font-size:32px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;margin:0;color:var(--ink)}
+
+#view-projects h1.page-h1{font-weight:700}
+
+.page-sub{color:var(--muted);font-size:16px;line-height:28px;margin:8px 0 0;max-width:560px}
+
+.pd-crumb{display:flex;justify-content:space-between;align-items:center;gap:14px}
+
+.pd-back{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;color:var(--muted);background:none;border:0;padding:8px 0;min-height:44px}
+
+.pd-back:hover{color:var(--ink)}
+
+.pd-copy{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--ink2);min-height:36px}
+
+.pd-copy:hover{border-color:var(--dash);color:var(--ink)}
+
+.pd-copy svg{width:14px;height:14px;display:block}
+
+.pd-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+
+.pd-title-row h1{font-size:32px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;margin:0;color:var(--ink)}
+
+.pd-visit{display:inline-flex;align-items:center;gap:6px;margin-top:16px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--ink)}
+
+.pd-visit:hover{border-color:var(--dash)}
+
+.pd-meta{margin:28px 0 0;border-top:1px solid var(--line)}
+
+.pd-meta-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+
+.pd-meta-row dt{color:var(--muted)}
+
+.pd-meta-row dd{margin:0;font-weight:500;color:var(--ink);min-width:0}
+
+.pd-stack{display:flex;flex-wrap:wrap;gap:6px}
+
+.stack-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500;color:var(--ink2);background:var(--surface)}
+
+.pd-hero{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+
+.pd-hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+
+.pd-hero .mock{min-height:230px}
+
+.pd-hero-mock{padding:30px 20px 0;background:var(--soft)}
+
+.pd-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:44px;margin-top:42px;align-items:start}
+
+.pd-toc{position:sticky;top:96px}
+
+.pd-toc p{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 8px}
+
+.pd-toc button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:5px 0 5px 12px;font-size:14px;color:var(--muted);line-height:1.45}
+
+.pd-toc button:hover{color:var(--ink)}
+
+.pd-toc button.active{color:var(--ink);border-left-color:var(--ink);font-weight:600}
+
+.pd-body section{scroll-margin-top:96px}
+
+.pd-body h2{font-size:20px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;margin:36px 0 12px;color:var(--ink)}
+
+.pd-body section:first-child h2{margin-top:0}
+
+.pd-body p{color:var(--ink2);font-size:16px;line-height:28px;margin:0 0 12px}
+
+.pd-body ul{margin:0;padding-left:19px;color:var(--ink2);font-size:16px;line-height:28px}
+
+.pd-body li{margin:6px 0}
+
+.pd-showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.pd-shot-wrap{margin:0;min-width:0}
+
+.pd-shot{display:block;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--surface);padding:0}
+
+.pd-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+
+.pd-cap{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+
+.pd-more{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
+.pd-prev{font-size:15px;font-weight:500;color:var(--ink2);padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+
+.pd-prev:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.pd-next{background:var(--soft);border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+
+.pd-next:hover{background:var(--soft2)}
+
+.pd-lightbox{position:fixed;inset:0;background:rgba(10,16,22,.88);display:none;place-items:center;z-index:200;padding:20px;cursor:zoom-out}
+
+.pd-lightbox.open{display:grid}
+
+.pd-lightbox img{max-width:min(1100px,100%);max-height:88vh;border-radius:12px;display:block}
+@media(max-width:820px) {
+  .pd-layout{grid-template-columns:1fr}
+
+  .pd-toc{display:none}}
+@media(max-width:640px) {
+  .pd-title-row h1{font-size:28px}
+
+  .page-h1{font-size:28px}
+
+  .pd-meta-row{grid-template-columns:96px minmax(0,1fr)}
+
+  .pd-showcase{grid-template-columns:1fr}
+
+  .pd-hero-mock{padding:20px 12px 0}}
+
+
+/* ---------- Footer ---------- */
+footer{padding:56px 0 36px}
+
+.footer-profile{margin-bottom:44px}
+
+.footer-name{font-size:16px;font-weight:700;color:var(--ink);margin:0;line-height:1.4;letter-spacing:-0.01em}
+
+.footer-place-time{color:var(--muted);font-size:14.5px;margin:6px 0 0;line-height:1.5}
+
+/* Handwritten signature — a real pen signature image with a fully
+   transparent background: just the ink strokes on the plain white footer. */
+.footer-signature{display:block;width:240px;max-width:72vw;height:auto;margin:14px 0 0;background:none;background-color:transparent;border:0;box-shadow:none}
+
+.footer-profile{background:none;background-color:transparent;border:0;box-shadow:none}
+
+:root.dark .footer-signature{filter:invert(1)}
+@media (prefers-color-scheme: dark) {:root:not(.light) .footer-signature{filter:invert(1)}}
+
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+
+.footer-col h4{font-family:var(--font-sans);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:2px 0 14px}
+
+.footer-grid>.footer-col:last-child h4{margin-bottom:21px}
+
+.footer-col nav{display:grid;gap:10px;justify-items:start}
+
+.footer-col nav a,.footer-col nav button,.footer-col nav span{font-size:14px;color:var(--muted);background:none;border:0;padding:0;font-weight:400}
+
+.footer-col nav span.footer-link-placeholder{color:var(--faint);cursor:default}
+
+.footer-col nav a:hover,.footer-col nav button:hover{color:var(--ink)}
+
+/* Connect icon pills, measured from the reference's live footer:
+   50×32px light-grey (#f5f5f7) rounded rectangles (10px radius),
+   8px gaps both ways, icons in a centred 16px box. The container
+   caps at three pills per row (3 × 50px + 2 × 8px = 166px) so the
+   five pills form two rows — GitHub / LinkedIn / X, then Email /
+   Resume — left-aligned with the Connect heading; on narrow
+   screens they keep their size and wrap instead of overflowing. */
+.footer-socials{display:flex;flex-wrap:wrap;gap:8px;max-width:166px}
+
+.social-btn{position:relative;width:46px;height:38px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--ink2);display:inline-grid;place-items:center;flex-shrink:0;transition:background .15s ease,color .15s ease}
+
+.social-btn svg{width:16px;height:16px;display:block}
+
+.footer-col nav .social-btn{width:50px;height:32px;border-radius:10px;background:#f5f5f7;border:0;box-shadow:none;color:#1d1d1f;padding:0}
+
+.footer-socials .social-btn svg{width:16px;height:16px}
+
+.footer-col nav a.social-btn:hover{background:#e8e8ed;color:#1d1d1f}
+
+.social-btn[data-brand="linkedin"] svg{color:#0076b2}
+
+.social-btn[data-brand="fiverr"] svg{color:#1DBF73}
+
+a.social-btn:hover{background:var(--surface);color:var(--ink)}
+
+.social-btn.is-placeholder{opacity:.45;cursor:default}
+
+.social-btn::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:60}
+
+.social-btn:hover::after,.social-btn:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Footer divider above the copyright — the same 1px / 5px-dash /
+   5px-gap line as every section divider, sitting 51px below the
+   footer links and 28px above the copyright text (his values). */
+.footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:51px;padding-top:28px;border-top:0;background-image:linear-gradient(to right,var(--dash) 0 5px,transparent 5px 10px);background-size:10px 1px;background-repeat:repeat-x;background-position:top left}
+
+.footer-bottom p{margin:0;color:var(--muted);font-size:14px}
+
+
+/* ---------- CV view (#/cv) — one-page, print-ready resume ---------- */
+.cv-wrap{padding-top:26px;padding-bottom:70px}
+
+.cv-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 20px}
+
+.cv-actions .btn{min-height:50px;padding:13px 26px;font-size:13.5px}
+
+.cv-actions-note{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55;max-width:420px}
+
+.cv-sheet{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:40px 44px 34px;min-width:0;max-width:100%}
+
+.cv-eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+
+.cv-name{font-family:var(--font-serif);font-size:clamp(38px,6vw,54px);line-height:1.02;font-weight:600;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+
+.cv-role{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:500;margin:12px 0 0}
+
+.cv-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+
+.cv-contact a,.cv-contact span{font-size:13.5px;color:var(--ink2);font-weight:500;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+
+.cv-contact a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+
+.cv-section{margin-top:30px;min-width:0}
+
+.cv-sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+
+.cv-sec-head .cv-sec-num{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;color:var(--teal)}
+
+.cv-sec-head .cv-sec-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+
+.cv-sec-head::after{content:"";flex:1 1 24px;height:1px;background:var(--line)}
+
+.cv-summary{color:var(--ink2);font-size:15.5px;line-height:1.72;margin:0;max-width:680px}
+
+.cv-proj{padding:14px 0;border-top:1px solid var(--line)}
+
+.cv-proj:first-of-type{border-top:0;padding-top:2px}
+
+.cv-proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+.cv-proj-title{font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.2}
+
+.cv-proj-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:normal;text-align:right}
+
+.cv-proj-desc{color:var(--muted);font-size:14.5px;line-height:1.65;margin:5px 0 0}
+
+.cv-proj-tech{font-size:13px;color:var(--ink2);margin:7px 0 0}
+
+.cv-proj-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}
+
+.cv-proj-links a{font-size:13.5px;font-weight:500;color:var(--ink2);overflow-wrap:anywhere;word-break:break-word}
+
+.cv-proj-links a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+
+.cv-exp{padding:14px 0;border-top:1px solid var(--line)}
+
+.cv-exp:first-of-type{border-top:0;padding-top:2px}
+
+.cv-exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+.cv-exp-company{font-family:var(--font-serif);font-size:19px;font-weight:600}
+
+.cv-exp-date{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+
+.cv-exp-role{font-size:14.5px;color:var(--ink2);margin-top:1px}
+
+.cv-exp-list{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
+
+.cv-exp-list li{position:relative;padding-left:17px;color:var(--ink2);font-size:14.5px;line-height:1.6}
+
+.cv-exp-list li::before{content:"";position:absolute;left:1px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--soft2)}
+
+.cv-skill-group{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line);min-width:0;flex-wrap:wrap}
+
+.cv-skill-group:first-of-type{border-top:0}
+
+.cv-skill-group b{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;flex:0 0 92px;padding-top:3px}
+
+.cv-skill-group span{color:var(--ink2);font-size:14.5px;line-height:1.6;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+
+.cv-edu{padding:11px 0;border-top:1px solid var(--line)}
+
+.cv-edu:first-of-type{border-top:0;padding-top:2px}
+
+.cv-edu b{font-family:var(--font-serif);font-size:18px;font-weight:600;display:block}
+
+.cv-edu .sub{font-size:13.5px;color:var(--muted);margin:2px 0 4px}
+
+.cv-edu p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0}
+@media(max-width:640px) {
+  .wrap{padding:0 20px}
+
+  .header-inner{padding:0 20px;gap:10px}
+
+  .logo{font-size:11px;letter-spacing:.12em;min-width:0}
+
+  .logo>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .nav a,.nav button:not(.theme-btn){display:none}
+
+  .menu-btn{display:block;flex-shrink:0}
+
+  .mobile-nav{padding-left:20px;padding-right:20px}
+
+  .hero{padding-top:44px;padding-bottom:48px}
+
+  .hero h1{font-size:33px}
+
+  .hero-role{font-size:16px}
+
+  .hero-body p{font-size:16px}
+
+  /* Home framed cards stack in one full-width column on phones, with
+     ~35px from one card's description to the next card's frame. */
+  .home-proj-grid{grid-template-columns:1fr;row-gap:35px}
+
+  .section{padding-top:40px;padding-bottom:44px}
+
+  #expList,#workList{padding:4px 18px}
+
+  .exp-date{white-space:normal}
+
+  /* Footer: stack to one column so the Connect icon row
+     (4 × 46px + gaps) never overflows a half-width column. */
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+
+  .footer-profile{margin-bottom:36px}
+
+  footer{padding:44px 0 30px}
+
+  .footer-socials{max-width:166px}
+
+  .footer-col nav .social-btn{width:50px;height:32px}
+
+  .footer-bottom{gap:6px}
+
+  /* GitHub heatmap stays fixed at 634px on phones too — .gh-scroll
+     clips it on the right, so nothing here resizes it. */
+  .gh-foot{gap:8px}
+
+  .quote{padding:48px 20px}
+
+  .quote p{font-size:21px}
+
+  .blog-item{flex-wrap:wrap}}
+@media(max-width:360px) {
+  .wrap{padding:0 16px}
+
+  .header-inner{padding:0 16px}
+
+  .hero h1{font-size:30px}}
+@media (prefers-reduced-motion: reduce) {
+  html{scroll-behavior:auto}
+
+  .social-pill,.social-btn,.social-pill::after,.social-btn::after,.theme-btn svg,.hero-char{transition:none}}
+@media(max-width:640px) {
+  .cv-sheet{padding:26px 20px 24px;border-radius:16px}
+
+  .cv-name{font-size:36px}
+
+  .cv-contact{gap:7px 12px}
+
+  .cv-proj-meta{text-align:left}
+
+  .cv-exp-date{white-space:normal}
+
+  .cv-skill-group{gap:4px}
+
+  .cv-skill-group b{flex-basis:100%;padding-top:0}
+
+  .cv-actions .btn{width:100%;justify-content:center}
+
+  .cv-actions-note{max-width:100%}}
+
+/* ---------- Section rhythm — parthoroy.com, measured live Dec 3, 2026 ----------
+   Desktop: gap AFTER each divider to the next heading is 71px for every
+   headed section, 74px to the quote text, 48px to the footer profile.
+   Gap BEFORE each divider (previous section's last content to the line):
+   hero 73, Experience 77, Projects 67, GitHub 67, Skills 73, Blog 78,
+   quote 74. Heading to first content: Experience 37, Projects 27,
+   GitHub 31 (to the month labels), Skills 39, Blog 44 — set via each
+   section's .sec-head margin-bottom (the following block's own top
+   margin is smaller in every case, so the collapsed gap equals the
+   heading value exactly). Section padding-top = after-gap, section
+   padding-bottom = before-gap; the hero's bottom padding and the
+   footer's top padding play the same roles at the two ends. */
+.hero{padding-bottom:73px}
+
+#experience{padding-top:71px;padding-bottom:77px}
+
+#work{padding-top:71px;padding-bottom:67px}
+
+#github{padding-top:71px;padding-bottom:67px}
+
+#skills{padding-top:71px;padding-bottom:73px}
+
+#blog{padding-top:71px;padding-bottom:78px}
+
+.quote{padding-top:74px;padding-bottom:74px}
+
+footer{padding-top:48px}
+
+#experience .sec-head{margin-bottom:37px}
+
+#work .sec-head{margin-bottom:27px}
+
+#github .sec-head{margin-bottom:31px}
+
+#skills .sec-head{margin-bottom:39px}
+
+#blog .sec-head{margin-bottom:44px}
+
+/* Mobile (≤640px, his phone-measured rhythm): 56px before every
+   divider, 60px after every divider (quote and footer included),
+   42px from each heading to its first content. */
+@media(max-width:640px){
+  .hero{padding-bottom:56px}
+  #experience,#work,#github,#skills,#blog{padding-top:60px;padding-bottom:56px}
+  .quote{padding-top:60px;padding-bottom:56px}
+  footer{padding-top:60px}
+  #experience .sec-head,#work .sec-head,#github .sec-head,#skills .sec-head,#blog .sec-head{margin-bottom:42px}
+}
+@media print {
+  @page{margin:14mm 13mm;size:A4}
+
+  :root,:root.dark{--bg:#FFFFFF;--surface:#FFFFFF;--soft:#FFFFFF;--soft2:#E5E5E5;--ink:#000000;--ink2:#1A1A1A;--muted:#3D3D3D;--faint:#555555;--line:#CCCCCC;--dash:#CCCCCC;--teal:#000000;color-scheme:light}
+
+  html,body{background:#FFFFFF !important;color:#000000 !important}
+
+  body::before{display:none !important}
+
+  .header,footer,.quote,.divider,.cv-actions,.back-link{display:none !important}
+
+  .wrap{max-width:none !important;padding:0 !important}
+
+  .cv-wrap{padding:0 !important}
+
+  .cv-sheet{background:#FFFFFF !important;color:#000000 !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;max-width:none !important}
+.cv-name, .cv-proj-title, .cv-exp-company, .cv-edu b {color:#000000 !important}
+
+  .cv-role,.cv-eyebrow,.cv-sec-head .cv-sec-num,.cv-sec-head .cv-sec-label,.cv-exp-date{color:#000000 !important}
+.cv-summary, .cv-proj-desc, .cv-edu p {color:#222222 !important}
+
+  .cv-section{margin-top:20px;page-break-inside:avoid}
+
+  .cv-proj,.cv-exp,.cv-edu{page-break-inside:avoid}
+
+  .tag,.skill-pill{border-color:#BBBBBB !important;color:#000000 !important;background:#FFFFFF !important;box-shadow:none !important}
+
+  a{color:#000000 !important;text-decoration:none !important}
+
+  .cv-contact a::after,.cv-proj-links a::after{content:" (" attr(href) ")";font-size:10px;font-weight:400;color:#333333;overflow-wrap:anywhere;word-break:break-all}
+
+  .cv-contact{gap:6px 14px}}
