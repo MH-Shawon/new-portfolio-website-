@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { Project } from "@/types/project";
 import { VISIT_PROJECT_SLUGS, projectDomain, statusLabel } from "@/data/projects";
 import { MockPreview } from "@/components/MockPreview";
+import { SkillIcon } from "@/components/icons";
 
 const CANONICAL_BASE = "https://mohsin-hossain-portfolio.vercel.app";
 
@@ -15,6 +16,18 @@ const SHOWCASE_SHOTS: Record<string, string> = {
   "archiconnect-academy": "/projects/archiconnect-academy.png",
   "archiconnect-store": "/projects/archiconnect-store.png",
   zerofin: "/projects/zerofin.png",
+};
+
+// Stack labels use resume wording; icon keys use the Skills map's keys.
+const STACK_ICON_ALIAS: Record<string, string> = {
+  "React.js": "React",
+  "TanStack Query": "TanStackReactQuery",
+  "Tailwind CSS": "TailwindCSS",
+  "Google Auth": "GoogleAuthentication",
+  "Framer Motion": "FramerMotion",
+  "REST APIs": "RESTAPIs",
+  "API Testing": "APITesting",
+  "Automated Testing": "AutomatedTesting",
 };
 
 function CopyLinkButton({ slug }: { slug: string }) {
@@ -130,6 +143,16 @@ export default function ProjectDetail({
     return () => obs.disconnect();
   }, [sections]);
 
+  // Escape closes the enlarged screenshot.
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
+
   const jump = (id: string) => {
     const t = document.getElementById(id);
     if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -143,26 +166,59 @@ export default function ProjectDetail({
         </Link>
         <CopyLinkButton slug={project.slug} />
       </div>
-      <div className="pd-title-row">
-        <h1>{project.title}</h1>
-        <span className={`status-badge ${label.toLowerCase()} static`}>
-          <i />
-          {label}
-        </span>
-      </div>
-      {hasVisit && (
-        <div>
-          <a
-            className="pd-visit"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Visit {domain}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      )}
+      <div className="pd-layout">
+        <nav className="pd-toc" aria-label="On this page">
+          <p>
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M8 6h13" />
+              <path d="M8 12h13" />
+              <path d="M8 18h13" />
+              <path d="M3.5 6h.01" />
+              <path d="M3.5 12h.01" />
+              <path d="M3.5 18h.01" />
+            </svg>
+            On this page
+          </p>
+          {sections.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              data-target={s.id}
+              className={activeSection === s.id ? "active" : ""}
+              onClick={() => jump(s.id)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </nav>
+        <div className="pd-main">
+          <div className="pd-title-row">
+            <h1>{project.title}</h1>
+            <span className={`status-badge ${label.toLowerCase()} static`}>
+              <i />
+              {label}
+            </span>
+            {hasVisit && (
+              <a
+                className="pd-visit"
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Visit
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
       <dl className="pd-meta">
         {project.role && (
           <div className="pd-meta-row">
@@ -177,6 +233,7 @@ export default function ProjectDetail({
               <span className="pd-stack">
                 {project.technologies.map((t) => (
                   <span className="stack-pill" key={t}>
+                    <SkillIcon name={STACK_ICON_ALIAS[t] ?? t} />
                     {t}
                   </span>
                 ))}
@@ -185,6 +242,7 @@ export default function ProjectDetail({
           </div>
         )}
       </dl>
+      <hr className="divider pd-meta-div" />
       {project.thumbnail ? (
         <div className="pd-hero">
           <Image
@@ -199,22 +257,7 @@ export default function ProjectDetail({
           <MockPreview project={project} large />
         </div>
       )}
-      <div className="pd-layout">
-        <nav className="pd-toc" aria-label="On this page">
-          <p>On this page</p>
-          {sections.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              data-target={s.id}
-              className={activeSection === s.id ? "active" : ""}
-              onClick={() => jump(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
-        </nav>
-        <div className="pd-body">
+          <div className="pd-body">
           <section id="pd-overview">
             <h2>Overview</h2>
             <p>{project.fullDescription}</p>
@@ -249,12 +292,13 @@ export default function ProjectDetail({
                     />
                   </button>
                   <figcaption className="pd-cap">
-                    {project.title} — live site{domain ? ` · ${domain}` : ""}
+                    {project.title} — live site{domain ? ` · ${domain}` : ""}.
                   </figcaption>
                 </figure>
               </div>
             </section>
           )}
+        </div>
         </div>
       </div>
       <hr className="divider" style={{ marginTop: "52px" }} />
@@ -264,14 +308,16 @@ export default function ProjectDetail({
           href={`/projects/${prev.slug}`}
           aria-label={`Previous project: ${prev.title}`}
         >
-          ← Previous
+          <span className="pd-more-label">← Previous</span>
+          <span className="pd-more-name">{prev.title}</span>
         </Link>
         <Link
           className="pd-next"
           href={`/projects/${next.slug}`}
           aria-label={`Next project: ${next.title}`}
         >
-          Next →
+          <span className="pd-more-label">Next →</span>
+          <span className="pd-more-name">{next.title}</span>
         </Link>
       </div>
       {showcaseShot && (
@@ -283,6 +329,14 @@ export default function ProjectDetail({
           aria-modal="true"
           aria-label="Screenshot enlarged"
         >
+          <button
+            type="button"
+            className="pd-lightbox-close"
+            onClick={() => setLightbox(false)}
+            aria-label="Close enlarged screenshot"
+          >
+            ×
+          </button>
           <Image
             src={showcaseShot}
             alt={`${project.title} — screenshot of the live site`}
