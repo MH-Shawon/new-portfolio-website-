@@ -11,6 +11,7 @@ export interface Project {
   fullDescription: string; // detail Overview + CV
   technologies: string[]; // in order
   role: string;
+  timeline?: string; // e.g. "Jul 2025 – Aug 2026" — shown in the meta block; omit when unknown
   contributions: string[]; // in order
   liveUrl: string;
   githubUrl: ""; // always "" — client work with private code; never render a GitHub button

@@ -226,6 +226,12 @@ export default function ProjectDetail({
             <dd>{project.role}</dd>
           </div>
         )}
+        {project.timeline && (
+          <div className="pd-meta-row">
+            <dt>Timeline</dt>
+            <dd>{project.timeline}</dd>
+          </div>
+        )}
         {project.technologies.length > 0 && (
           <div className="pd-meta-row">
             <dt>Stack</dt>

@@ -25,6 +25,7 @@ export const projects: Project[] = [
       "TanStack Query"
     ],
     "role": "Frontend Developer",
+    "timeline": "Jul 2025 – Aug 2026",
     "contributions": [
       "Developed and refined learner-facing interfaces for the learning platform",
       "Built course discovery, learner dashboard and learning resource views",
@@ -59,6 +60,7 @@ export const projects: Project[] = [
       "shadcn/ui"
     ],
     "role": "Frontend Developer & QA Tester",
+    "timeline": "Jul 2025 – Aug 2026",
     "contributions": [
       "Contributed to the storefront frontend for discovering and purchasing building and home-improvement supplies",
       "Supported data integration across the platform",
