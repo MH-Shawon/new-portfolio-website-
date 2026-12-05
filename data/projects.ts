@@ -91,10 +91,13 @@ export const projects: Project[] = [
       "TanStack Query",
       "shadcn/ui",
       "Tailwind CSS",
+      "React Hook Form",
       "Zod",
+      "SSE",
       "Google Auth"
     ],
     "role": "Frontend Developer",
+    "timeline": "Nov 2025 – Present",
     "contributions": [
       "Built responsive application interfaces",
       "Integrated frontend data flows with backend services",
