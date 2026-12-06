@@ -42,6 +42,22 @@
 .me-field textarea{min-height:96px;resize:vertical;line-height:1.6}
 .me-field textarea.tall{min-height:280px}
 .me-field input:focus,.me-field textarea:focus,.me-field select:focus{outline:2px solid #111;outline-offset:-1px;border-color:#111}
+
+/* Dark theme: the inputs above hardcode a white background, so the
+   light --ink text was invisible on them in dark mode. The light
+   pills, chips and table hover row had the same problem. Give them
+   theme surfaces instead (both the .dark toggle and the OS
+   prefers-color-scheme path). Light mode is unchanged. */
+:root.dark .me-field input[type="text"],:root.dark .me-field input[type="url"],:root.dark .me-field textarea,:root.dark .me-field select{background:var(--surface);border-color:var(--line)}
+:root.dark .me-pill,:root.dark .me-chip{background:var(--soft)}
+:root.dark .me-table tr:hover td{background:var(--soft)}
+:root.dark .me-field input:focus,:root.dark .me-field textarea:focus,:root.dark .me-field select:focus{outline-color:var(--ink);border-color:var(--ink)}
+@media (prefers-color-scheme: dark){
+  :root:not(.light) .me-field input[type="text"],:root:not(.light) .me-field input[type="url"],:root:not(.light) .me-field textarea,:root:not(.light) .me-field select{background:var(--surface);border-color:var(--line)}
+  :root:not(.light) .me-pill,:root:not(.light) .me-chip{background:var(--soft)}
+  :root:not(.light) .me-table tr:hover td{background:var(--soft)}
+  :root:not(.light) .me-field input:focus,:root:not(.light) .me-field textarea:focus,:root:not(.light) .me-field select:focus{outline-color:var(--ink);border-color:var(--ink)}
+}
 .me-check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
 .me-check input{width:16px;height:16px;accent-color:#111}
 .me-chip{display:inline-flex;align-items:center;gap:6px;background:#F5F5F7;border-radius:10px;padding:5px 6px 5px 10px;font-size:13px;margin:0 6px 6px 0}
