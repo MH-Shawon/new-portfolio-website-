@@ -73,18 +73,18 @@ export default function MeCvPage() {
   const previewSrc = pickedUrl ?? cv?.fileUrl ?? null;
 
   return (
-    <>
-      <h1 className="me-h">CV</h1>
-      <p className="me-sub">
-        The resume PDF downloaded from the /cv page.
-      </p>
-      {error && <p className="me-error">{error}</p>}
-      {ok && <p className="me-ok">{ok}</p>}
-      {!loaded ? (
-        <p className="me-muted">Loading…</p>
-      ) : (
-        <div className="me-cv-split">
-          <div className="me-cv-col">
+    <div className="me-cv-split">
+      <div className="me-cv-col">
+        <h1 className="me-h">CV</h1>
+        <p className="me-sub">
+          The resume PDF downloaded from the /cv page.
+        </p>
+        {error && <p className="me-error">{error}</p>}
+        {ok && <p className="me-ok">{ok}</p>}
+        {!loaded ? (
+          <p className="me-muted">Loading…</p>
+        ) : (
+          <>
             {cv && (
               <>
                 <div className="me-row">
@@ -141,25 +141,25 @@ export default function MeCvPage() {
                 </button>
               </div>
             </form>
+          </>
+        )}
+      </div>
+      <div className="me-cv-col">
+        {loaded && previewSrc ? (
+          <iframe
+            className="me-preview-frame"
+            src={previewSrc}
+            title="CV preview"
+          />
+        ) : (
+          <div className="me-preview-empty">
+            <p>
+              No CV to preview yet — pick a PDF on the left and it will
+              appear here.
+            </p>
           </div>
-          <div className="me-cv-col">
-            {previewSrc ? (
-              <iframe
-                className="me-preview-frame"
-                src={previewSrc}
-                title="CV preview"
-              />
-            ) : (
-              <div className="me-preview-empty">
-                <p>
-                  No CV to preview yet — pick a PDF on the left and it will
-                  appear here.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </>
+        )}
+      </div>
+    </div>
   );
 }
