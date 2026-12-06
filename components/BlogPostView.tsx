@@ -92,28 +92,53 @@ export default function BlogPostView({
   const [activeSection, setActiveSection] = useState<string>(
     headings[0]?.id ?? "",
   );
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [dotTop, setDotTop] = useState<number | null>(null);
   const meta = [post.date, post.readTime].filter(Boolean).join(" · ");
 
-  // Scrollspy — same as the project detail pages (IntersectionObserver,
-  // rootMargin '-96px 0px -55% 0px', threshold 0).
+  // Scrollspy — a scroll listener, NOT an IntersectionObserver: the
+  // headings are rendered by react-markdown and React replaces those
+  // DOM nodes during hydration, which would leave an observer watching
+  // detached nodes that never intersect. Querying the headings fresh
+  // on every scroll is immune to that. Active = the last heading
+  // above the 45%-of-viewport line, the same band the project pages'
+  // observer uses (rootMargin '-96px 0px -55% 0px').
   useEffect(() => {
     if (headings.length === 0) return;
-    if (!("IntersectionObserver" in window)) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          setActiveSection(en.target.id);
-        });
-      },
-      { rootMargin: "-96px 0px -55% 0px", threshold: 0 },
-    );
-    headings.forEach((h) => {
-      const el = document.getElementById(h.id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
+    const onScroll = () => {
+      const line = window.innerHeight * 0.45;
+      let current = headings[0]?.id ?? "";
+      for (const h of headings) {
+        const el = document.getElementById(h.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= line) current = h.id;
+        else break;
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [headings]);
+
+  // The dot rides on the rail at the active section's centre — it is a
+  // separate element positioned by JS (parthoroy.com does the same),
+  // not a marker on the link itself. Buttons are found fresh from the
+  // list container, so nothing here can go stale.
+  useEffect(() => {
+    const place = () => {
+      const list = listRef.current;
+      if (!list) return;
+      const idx = headings.findIndex((h) => h.id === activeSection);
+      if (idx < 0) return;
+      const btn = list.querySelectorAll("button")[idx];
+      if (!btn) return;
+      setDotTop(btn.offsetTop + btn.offsetHeight / 2);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [activeSection, headings]);
 
   const jump = (id: string) => {
     const t = document.getElementById(id);
@@ -128,8 +153,8 @@ export default function BlogPostView({
             <p>
               <svg
                 viewBox="0 0 24 24"
-                width="14"
-                height="14"
+                width="16"
+                height="16"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -145,16 +170,21 @@ export default function BlogPostView({
               </svg>
               On this page
             </p>
-            {headings.map((h) => (
-              <button
-                key={h.id}
-                type="button"
-                className={activeSection === h.id ? "active" : ""}
-                onClick={() => jump(h.id)}
-              >
-                {h.text}
-              </button>
-            ))}
+            <div className="blog-toc-list" ref={listRef}>
+              <span className="blog-toc-rail" aria-hidden="true" />
+              {headings.map((h) => (
+                <button key={h.id} type="button" onClick={() => jump(h.id)}>
+                  {h.text}
+                </button>
+              ))}
+              {dotTop !== null && (
+                <span
+                  className="blog-toc-dot"
+                  style={{ top: dotTop }}
+                  aria-hidden="true"
+                />
+              )}
+            </div>
           </nav>
         )}
         <div className="blog-article">
@@ -169,6 +199,7 @@ export default function BlogPostView({
           {meta && <p className="blog-post-meta">{meta}</p>}
           <h1>{post.title.trim() || "Untitled post"}</h1>
           {post.excerpt && <p className="blog-post-excerpt">{post.excerpt}</p>}
+          {post.excerpt && <hr className="divider blog-post-rule" />}
           <BlogContent content={post.content || ""} />
         </div>
       </div>
