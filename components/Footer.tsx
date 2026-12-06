@@ -107,7 +107,7 @@ export default function Footer() {
             <nav aria-label="Footer">
               <Link href="/work">Work</Link>
               <Link href="/projects">Projects</Link>
-              <Link href="/#blog" scroll={false}>
+              <Link href="/blog">
                 Blog
               </Link>
             </nav>

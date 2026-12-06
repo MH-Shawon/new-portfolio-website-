@@ -83,7 +83,7 @@ export default function Header() {
         <nav className="nav" aria-label="Primary">
           <Link href="/work">Work</Link>
           <Link href="/projects">Projects</Link>
-          <Link href="/#blog" scroll={false}>
+          <Link href="/blog">
             Blog
           </Link>
           <button
@@ -133,7 +133,7 @@ export default function Header() {
       <div className={`mobile-nav${menuOpen ? " open" : ""}`}>
         <Link href="/work">Work</Link>
         <Link href="/projects">Projects</Link>
-        <Link href="/#blog" scroll={false}>
+        <Link href="/blog">
           Blog
         </Link>
       </div>

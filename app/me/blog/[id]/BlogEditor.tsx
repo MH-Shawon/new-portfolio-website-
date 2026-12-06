@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import BlogPostView from "@/components/BlogPostView";
 import { getPost, IS_DEMO, savePost } from "@/lib/dashboard/api";
 import { todayStr } from "@/lib/dashboard/demo";
 import type { DashboardPost } from "@/lib/dashboard/types";
@@ -172,8 +173,12 @@ export default function MeBlogEditorPage({ id }: { id: string }) {
             className="tall"
             value={form.content}
             onChange={(e) => set("content", e.target.value)}
-            placeholder="Write the post here (plain text for now)."
+            placeholder="Write the post in Markdown — ## for headings, **bold** for lead-ins, blank lines between paragraphs."
           />
+          <p className="me-hint">
+            Markdown — ## headings, **bold**, [links](https://…), lists and code all render
+            like the public post in the preview below.
+          </p>
         </div>
         <div className="me-field">
           <label htmlFor="b-cover">Cover image URL</label>
@@ -253,6 +258,27 @@ export default function MeBlogEditorPage({ id }: { id: string }) {
           </button>
         </div>
       </form>
+      {(form.title.trim() || form.content.trim()) && (
+        <>
+          <hr className="me-divider" />
+          <h2 className="me-h" style={{ fontSize: 16 }}>
+            Preview
+          </h2>
+          <p className="me-sub">
+            How this post will look on the public site once published.
+          </p>
+          <BlogPostView
+            showBackLink={false}
+            post={{
+              title: form.title,
+              excerpt: form.excerpt ?? "",
+              date: form.date ?? "",
+              readTime: form.readTime ?? "",
+              content: form.content,
+            }}
+          />
+        </>
+      )}
     </>
   );
 }

@@ -106,13 +106,38 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   const live = await apiGet<BlogPost[]>("/api/blog");
   if (live.status === "ok" && Array.isArray(live.data)) {
     return live.data.map((p) => ({
+      slug: p.slug,
       title: p.title,
       excerpt: p.excerpt ?? undefined,
+      content: p.content ?? undefined,
+      coverImage: p.coverImage ?? undefined,
       date: p.date ?? undefined,
       readTime: p.readTime ?? undefined,
+      status: p.status,
     }));
   }
   return delay(blogPosts);
+}
+
+export async function getBlogPostBySlug(
+  slug: string,
+): Promise<BlogPost | undefined> {
+  const live = await apiGet<BlogPost>(`/api/blog/${encodeURIComponent(slug)}`);
+  if (live.status === "ok") {
+    const p = live.data;
+    return {
+      slug: p.slug,
+      title: p.title,
+      excerpt: p.excerpt ?? undefined,
+      content: p.content ?? undefined,
+      coverImage: p.coverImage ?? undefined,
+      date: p.date ?? undefined,
+      readTime: p.readTime ?? undefined,
+      status: p.status,
+    };
+  }
+  if (live.status === "not-found") return undefined;
+  return delay(blogPosts.find((p) => p.slug === slug));
 }
 
 export interface CvDownload {

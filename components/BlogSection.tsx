@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/services";
+import BlogListItem from "@/components/BlogListItem";
 
 // Blog reads the live backend (published posts only); the static file
 // is the fallback, and it is empty on purpose — the home Blog section
@@ -10,7 +11,7 @@ export default async function BlogSection() {
     <section className="section wrap" id="blog">
       <div className="sec-head">
         <h2>Blog</h2>
-        <Link className="view-all" href="/#blog" scroll={false}>
+        <Link className="view-all" href="/blog">
           View all
           <span className="arr" aria-hidden="true">
             ↗
@@ -20,19 +21,7 @@ export default async function BlogSection() {
       <div id="blogArea">
         {blogPosts.length ? (
           blogPosts.map((post) => (
-            <article className="blog-item" key={post.title}>
-              <div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt ?? ""}</p>
-                <div className="blog-meta">
-                  {post.date ?? ""}
-                  {post.readTime ? ` · ${post.readTime}` : ""}
-                  <span className="arr" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-              </div>
-            </article>
+            <BlogListItem key={post.slug} post={post} />
           ))
         ) : (
           <div className="blog-empty">
