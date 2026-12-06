@@ -445,7 +445,16 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
    renderGithub) and clip with the graph; a stub label for a partial
    first month is dropped there so labels never collide. Gaps match
    his measurements: 40px from the "GitHub" heading to the month
-   labels, 16px from the last heatmap row to the contributions line. */
+   labels, 16px from the last heatmap row to the contributions line.
+   Desktop fix (Dec 6, 2026, measured live): the 634px graph sat
+   left-aligned inside the 852px section while the contributions /
+   legend row stretched the full 852px — ~170px past the graph's
+   right edge on desktop. The whole section now lives in a 640px
+   .gh-inner column like his (~630px) and the hero (640px), so the
+   graph fills it and the footer row spans the column. Footer text
+   12px on desktop (his ~12px); 14px stays on phones. */
+.gh-inner{max-width:640px}
+
 #github .sec-head{margin-bottom:40px}
 
 .gh-months{position:relative;height:18px;width:634px;flex:none}
@@ -467,9 +476,9 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
 
 .gh-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 
-.gh-total{font-size:14px;color:var(--muted)}
+.gh-total{font-size:12px;color:var(--muted)}
 
-.gh-legend{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+.gh-legend{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
 
 .gh-legend .gh-cell{width:10px;height:10px;border-radius:2.5px}
 
@@ -881,6 +890,8 @@ a.social-btn:hover{background:var(--surface);color:var(--ink)}
   /* GitHub heatmap stays fixed at 634px on phones too — .gh-scroll
      clips it on the right, so nothing here resizes it. */
   .gh-foot{gap:8px}
+
+  .gh-total,.gh-legend{font-size:14px}
 
   .quote{padding:48px 20px}
 

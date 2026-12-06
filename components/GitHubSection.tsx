@@ -32,6 +32,7 @@ export default function GitHubSection() {
 
   return (
     <section className="section wrap" id="github">
+      <div className="gh-inner">
       <div className="sec-head">
         <h2>GitHub</h2>
         <a
@@ -95,6 +96,7 @@ export default function GitHubSection() {
           2026.
         </p>
       )}
+      </div>
     </section>
   );
 }
