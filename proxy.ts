@@ -31,6 +31,14 @@ export async function proxy(request: NextRequest) {
   const match = pathname.match(/^\/(blog|projects)\/([^/]+)$/);
   if (!match) return NextResponse.next();
   const [, kind, slug] = match;
+  // A slug ending in a file extension is a static asset (project
+  // banner, screenshot, …), not a page slug — let it through
+  // untouched. Without this, the matcher /projects/:slug intercepts
+  // the banner images (e.g. /projects/zerofin-banner.jpg), the
+  // backend answers 404 for that "slug", and the image is redirected
+  // to /projects — every project thumbnail breaks and only its alt
+  // text shows. Real project/blog slugs never carry an extension.
+  if (/\.[a-z0-9]+$/i.test(slug)) return NextResponse.next();
   if (!API_BASE) return NextResponse.next();
 
   const path =
