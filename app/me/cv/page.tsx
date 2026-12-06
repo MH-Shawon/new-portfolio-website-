@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getCv, IS_DEMO, uploadCv } from "@/lib/dashboard/api";
+import CvPreview from "@/components/CvPreview";
 import type { CvInfo } from "@/lib/dashboard/types";
 
 export default function MeCvPage() {
@@ -146,10 +147,9 @@ export default function MeCvPage() {
       </div>
       <div className="me-cv-col">
         {loaded && previewSrc ? (
-          <iframe
-            className="me-preview-frame"
+          <CvPreview
             src={previewSrc}
-            title="CV preview"
+            fileName={file?.name ?? cv?.fileName ?? "cv.pdf"}
           />
         ) : (
           <div className="me-preview-empty">
