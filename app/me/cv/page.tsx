@@ -6,6 +6,7 @@ import type { CvInfo } from "@/lib/dashboard/types";
 
 export default function MeCvPage() {
   const [cv, setCv] = useState<CvInfo | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
@@ -20,6 +21,9 @@ export default function MeCvPage() {
       .catch((err) => {
         if (!cancelled)
           setError(err instanceof Error ? err.message : "Failed to load CV");
+      })
+      .finally(() => {
+        if (!cancelled) setLoaded(true);
       });
     return () => {
       cancelled = true;
@@ -55,41 +59,51 @@ export default function MeCvPage() {
       </p>
       {error && <p className="me-error">{error}</p>}
       {ok && <p className="me-ok">{ok}</p>}
-      {cv === null ? (
+      {!loaded ? (
         <p className="me-muted">Loading…</p>
       ) : (
         <>
-          <div className="me-row">
-            <div className="me-card">
-              <b style={{ fontSize: 16, wordBreak: "break-all" }}>
-                {cv.fileName}
-              </b>
-              <span>
-                Current CV
-                {cv.uploadedAt ? ` · uploaded ${cv.uploadedAt.slice(0, 10)}` : ""}
-              </span>
-            </div>
-          </div>
-          {cv.fileUrl && (
-            <p>
-              <a href={cv.fileUrl} target="_blank" rel="noreferrer">
-                Open current PDF ↗
-              </a>
-            </p>
+          {cv && (
+            <>
+              <div className="me-row">
+                <div className="me-card">
+                  <b style={{ fontSize: 16, wordBreak: "break-all" }}>
+                    {cv.fileName}
+                  </b>
+                  <span>
+                    Current CV
+                    {cv.uploadedAt ? ` · uploaded ${cv.uploadedAt.slice(0, 10)}` : ""}
+                  </span>
+                </div>
+              </div>
+              {cv.fileUrl && (
+                <p>
+                  <a href={cv.fileUrl} target="_blank" rel="noreferrer">
+                    Open current PDF ↗
+                  </a>
+                </p>
+              )}
+              {!cv.fileUrl && (
+                <p className="me-muted">
+                  Demo upload — file name saved, no PDF stored.
+                </p>
+              )}
+              {IS_DEMO && (
+                <p className="me-muted">
+                  In demo mode the current resume still lives in the
+                  frontend&apos;s public/ folder; uploading here only records the
+                  file name in this browser.
+                </p>
+              )}
+              <hr className="me-divider" />
+            </>
           )}
-          {!cv.fileUrl && (
+          {!cv && (
             <p className="me-muted">
-              Demo upload — file name saved, no PDF stored.
+              No CV uploaded yet — upload your resume PDF below and it
+              becomes the download on the /cv page.
             </p>
           )}
-          {IS_DEMO && (
-            <p className="me-muted">
-              In demo mode the current resume still lives in the
-              frontend&apos;s public/ folder; uploading here only records the
-              file name in this browser.
-            </p>
-          )}
-          <hr className="me-divider" />
           <form onSubmit={onSave}>
             <div className="me-field">
               <label htmlFor="cv-file">Upload a new CV (PDF, max 10 MB)</label>

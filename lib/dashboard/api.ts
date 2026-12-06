@@ -33,7 +33,10 @@ async function apiJson(path: string, init?: RequestInit): Promise<unknown> {
     let msg = `Request failed (${res.status})`;
     try {
       const body = (await res.json()) as { error?: string };
-      if (body?.error) msg = body.error;
+      // Keep the status in the message: callers match on it (getCv
+      // treats a 404 as "no CV yet"), so the body text must not
+      // replace it.
+      if (body?.error) msg = `${body.error} (${res.status})`;
     } catch {
       // keep the status message
     }
@@ -48,7 +51,7 @@ async function apiForm(path: string, form: FormData): Promise<unknown> {
     let msg = `Upload failed (${res.status})`;
     try {
       const body = (await res.json()) as { error?: string };
-      if (body?.error) msg = body.error;
+      if (body?.error) msg = `${body.error} (${res.status})`;
     } catch {
       // keep the status message
     }
