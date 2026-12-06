@@ -9,7 +9,6 @@ import {
   saveProject,
 } from "@/lib/dashboard/api";
 import type { DashboardProject } from "@/lib/dashboard/types";
-import ModeBanner from "../ModeBanner";
 
 export default function MeProjectsPage() {
   const router = useRouter();
@@ -69,7 +68,6 @@ export default function MeProjectsPage() {
         {projects === null ? "Loading…" : `${projects.length} project${projects.length === 1 ? "" : "s"}`}{" "}
         · new projects start as drafts.
       </p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       <div className="me-actions" style={{ marginBottom: 20 }}>
         <Link className="me-btn" href="/me/projects/new">

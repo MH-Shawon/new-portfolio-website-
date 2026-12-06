@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { getPost, IS_DEMO, savePost } from "@/lib/dashboard/api";
 import { todayStr } from "@/lib/dashboard/demo";
 import type { DashboardPost } from "@/lib/dashboard/types";
-import ModeBanner from "../../ModeBanner";
 
 function slugify(text: string): string {
   return text
@@ -75,7 +74,6 @@ export default function MeBlogEditorPage({ id }: { id: string }) {
     return (
       <>
         <h1 className="me-h">{isNew ? "New post" : "Edit post"}</h1>
-        <ModeBanner />
         {error ? (
           <p className="me-error">{error}</p>
         ) : (
@@ -134,7 +132,6 @@ export default function MeBlogEditorPage({ id }: { id: string }) {
       <p className="me-sub">
         {isNew ? "New posts start as drafts." : `Slug: ${form.slug}`}
       </p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       <form onSubmit={onSave}>
         <div className="me-field">

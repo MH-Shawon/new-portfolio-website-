@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { getCv, IS_DEMO, uploadCv } from "@/lib/dashboard/api";
 import type { CvInfo } from "@/lib/dashboard/types";
-import ModeBanner from "../ModeBanner";
 
 export default function MeCvPage() {
   const [cv, setCv] = useState<CvInfo | null>(null);
@@ -54,7 +53,6 @@ export default function MeCvPage() {
       <p className="me-sub">
         The resume PDF downloaded from the /cv page.
       </p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       {ok && <p className="me-ok">{ok}</p>}
       {cv === null ? (

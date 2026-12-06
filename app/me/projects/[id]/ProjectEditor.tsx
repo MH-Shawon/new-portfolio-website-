@@ -9,7 +9,6 @@ import {
 } from "@/lib/dashboard/api";
 import { todayStr } from "@/lib/dashboard/demo";
 import type { DashboardProject } from "@/lib/dashboard/types";
-import ModeBanner from "../../ModeBanner";
 
 function slugify(text: string): string {
   return text
@@ -151,7 +150,6 @@ export default function MeProjectEditorPage({ id }: { id: string }) {
     return (
       <>
         <h1 className="me-h">{isNew ? "New project" : "Edit project"}</h1>
-        <ModeBanner />
         {error ? (
           <p className="me-error">{error}</p>
         ) : (
@@ -226,7 +224,6 @@ export default function MeProjectEditorPage({ id }: { id: string }) {
           ? "New projects start as drafts."
           : `Slug: ${form.slug} · Updated ${form.updatedAt}`}
       </p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       <form onSubmit={onSave}>
         <div className="me-field">

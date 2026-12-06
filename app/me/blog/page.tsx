@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { deletePost, listPosts } from "@/lib/dashboard/api";
 import type { DashboardPost } from "@/lib/dashboard/types";
-import ModeBanner from "../ModeBanner";
 
 export default function MeBlogPage() {
   const router = useRouter();
@@ -47,7 +46,6 @@ export default function MeBlogPage() {
         {posts === null ? "Loading…" : `${posts.length} post${posts.length === 1 ? "" : "s"}`}{" "}
         · new posts start as drafts.
       </p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       <div className="me-actions" style={{ marginBottom: 20 }}>
         <Link className="me-btn" href="/me/blog/new">

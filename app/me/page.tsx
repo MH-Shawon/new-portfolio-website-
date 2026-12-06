@@ -5,7 +5,6 @@ import Link from "next/link";
 import { getCv, IS_DEMO, listPosts, listProjects } from "@/lib/dashboard/api";
 import { resetDemoState } from "@/lib/dashboard/demo";
 import type { CvInfo, DashboardPost, DashboardProject } from "@/lib/dashboard/types";
-import ModeBanner from "./ModeBanner";
 
 export default function MeOverviewPage() {
   const [projects, setProjects] = useState<DashboardProject[] | null>(null);
@@ -48,7 +47,6 @@ export default function MeOverviewPage() {
     <>
       <h1 className="me-h">Overview</h1>
       <p className="me-sub">Your portfolio, managed from here.</p>
-      <ModeBanner />
       {error && <p className="me-error">{error}</p>}
       {resetMsg && <p className="me-ok">{resetMsg}</p>}
       {projects === null || posts === null ? (
