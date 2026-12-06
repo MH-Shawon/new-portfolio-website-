@@ -3,6 +3,7 @@ import Link from "next/link";
 import CvActions from "@/components/CvActions";
 import { resume } from "@/data/resume";
 import {
+  getCv,
   getEducation,
   getExperiences,
   getProfile,
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
     "Curriculum Vitae of Md. Mohsin Hossain — Frontend Developer | Full-Stack Developer.",
 };
 
+// Reads the live backend (no-store fetch) — renders per request, see
+// the same note on the home page (Next 16 Cache Components).
+export const instant = false;
+
 function SecHead({ num, label }: { num: string; label: string }) {
   return (
     <div className="cv-sec-head">
@@ -28,12 +33,13 @@ function SecHead({ num, label }: { num: string; label: string }) {
 // Print-ready one-page CV (spec §1.9, §2.15, §2.16). Phone and
 // Chattogram location appear ONLY here — nowhere else on the site.
 export default async function CvPage() {
-  const [profile, projects, experiences, links, education] = await Promise.all([
+  const [profile, projects, experiences, links, education, cv] = await Promise.all([
     getProfile(),
     getProjects(),
     getExperiences(),
     getSocialLinks(),
     getEducation(),
+    getCv(),
   ]);
   const byId = new Map(links.map((l) => [l.id, l]));
   const selected = resume.projectSlugs
@@ -49,7 +55,10 @@ export default async function CvPage() {
         <Link className="back-link" href="/">
           ← Home
         </Link>
-        <CvActions />
+        <CvActions
+          downloadHref={cv?.url ?? "/Mohsin-Hossain-Resume.pdf"}
+          downloadName={cv?.fileName ?? "Mohsin_Hossain_Resume_2026.pdf"}
+        />
         <article className="cv-sheet" id="cvSheet" aria-label="Curriculum Vitae — Md. Mohsin Hossain">
           <div id="cvContent">
             <header>

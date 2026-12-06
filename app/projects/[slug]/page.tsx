@@ -3,6 +3,10 @@ import { redirect } from "next/navigation";
 import ProjectDetail from "@/components/ProjectDetail";
 import { getProjectBySlug, getProjects } from "@/lib/services";
 
+// Reads the live backend (no-store fetch) — renders per request, see
+// the same note on the home page (Next 16 Cache Components).
+export const instant = false;
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((p) => ({ slug: p.slug }));

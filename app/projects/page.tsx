@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "Client work and side projects — the platforms, stores and tools I have designed, built and tested.",
 };
 
+// Reads the live backend (no-store fetch) — renders per request, see
+// the same note on the home page (Next 16 Cache Components).
+export const instant = false;
+
 export default async function ProjectsPage() {
   const projects = await getProjects();
   return (

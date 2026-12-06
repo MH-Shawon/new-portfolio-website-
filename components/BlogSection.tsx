@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { blogPosts } from "@/data/blog";
+import { getBlogPosts } from "@/lib/services";
 
-// Blog is an honest empty state (blog = []); the non-empty rendering
-// below exists for future posts only.
-export default function BlogSection() {
+// Blog reads the live backend (published posts only); the static file
+// is the fallback, and it is empty on purpose — the home Blog section
+// renders the honest empty state until the first post is published.
+export default async function BlogSection() {
+  const blogPosts = await getBlogPosts();
   return (
     <section className="section wrap" id="blog">
       <div className="sec-head">

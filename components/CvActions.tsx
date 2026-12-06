@@ -1,15 +1,22 @@
 "use client";
 
 // CV actions row: Print (window.print() — a user-requested feature
-// that works in a real browser) and Download (the resume PDF shipped
-// in public/, served with the original filename).
-export default function CvActions() {
+// that works in a real browser) and Download. The download defaults to
+// the resume PDF shipped in public/; the /cv page passes the uploaded
+// CV from the backend when one exists in /me.
+export default function CvActions({
+  downloadHref = "/Mohsin-Hossain-Resume.pdf",
+  downloadName = "Mohsin_Hossain_Resume_2026.pdf",
+}: {
+  downloadHref?: string;
+  downloadName?: string;
+}) {
   return (
     <div className="cv-actions">
       <button type="button" className="btn" onClick={() => window.print()}>
         Print / Save as PDF
       </button>
-      <a className="btn" href="/Mohsin-Hossain-Resume.pdf" download="Mohsin_Hossain_Resume_2026.pdf">
+      <a className="btn" href={downloadHref} download={downloadName}>
         Download resume (PDF)
       </a>
       <p className="cv-actions-note">

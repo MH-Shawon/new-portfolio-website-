@@ -7,6 +7,12 @@ import SkillsSection from "@/components/SkillsSection";
 import BlogSection from "@/components/BlogSection";
 import { getExperiences, getFeaturedProjects } from "@/lib/services";
 
+// The Projects section reads the live backend (no-store fetch), so this
+// route renders per request instead of prerendering — same opt-out the
+// /me dashboard uses (Next 16 Cache Components would otherwise block
+// the build on the uncached data access).
+export const instant = false;
+
 function HomeDivider() {
   return (
     <div className="wrap">
