@@ -31,7 +31,7 @@
   --green:#177245; --green-bg:#E7F8EE;
   --amber:#9A6A12; --amber-bg:#FEF3C7;
   --rose:#C81E1E; --rose-bg:#FDE8E8;
-  --gh0:#E3EBEF; --gh1:#9BE9A8; --gh2:#40C463; --gh3:#30A14E; --gh4:#216E39;
+  --gh0:#EBEDF0; --gh1:#9BE9A8; --gh2:#40C463; --gh3:#30A14E; --gh4:#216E39;
   color-scheme:light;
 }
 
@@ -43,7 +43,7 @@
   --green:#5FBF85; --green-bg:#17301F;
   --amber:#D9A94A; --amber-bg:#33290F;
   --rose:#F08A8A; --rose-bg:#3A1D1D;
-  --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+  --gh0:#262628; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
   color-scheme:dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,7 +55,7 @@
     --green:#5FBF85; --green-bg:#17301F;
     --amber:#D9A94A; --amber-bg:#33290F;
     --rose:#F08A8A; --rose-bg:#3A1D1D;
-    --gh0:#21262D; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
+    --gh0:#262628; --gh1:#0E4429; --gh2:#006D32; --gh3:#26A641; --gh4:#39D353;
     color-scheme:dark;
   }}
 
@@ -452,14 +452,23 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
    right edge on desktop. The whole section now lives in a 640px
    .gh-inner column like his (~630px) and the hero (640px), so the
    graph fills it and the footer row spans the column. Footer text
-   12px on desktop (his ~12px); 14px stays on phones. */
+   12px on desktop (his ~12px); 14px stays on phones.
+   Perfect pass (Dec 6, 2026, from his live SVG: viewBox 660×101,
+   cells 10×10 at 12.5 pitch, labels font-size 10, space-y-6 = 24px
+   heading-to-graph, space-y-3 = 12px graph-to-footer, legend
+   swatches 10×10 at 6px gaps, empty cell = GitHub's exact #EBEDF0
+   light / #262628 dark): desktop now uses 10px labels, 24px
+   heading gap, 12px footer gap, 6px legend gaps, exact gh0.
+   Phones keep the Dec 3 measured values (12px labels, 16px footer
+   gap, 14px footer text) via the ≤820px block below; the heading
+   gap on phones is 42px via the section-rhythm block. */
 .gh-inner{max-width:640px}
 
-#github .sec-head{margin-bottom:40px}
+#github .sec-head{margin-bottom:24px}
 
-.gh-months{position:relative;height:18px;width:634px;flex:none}
+.gh-months{position:relative;height:16px;width:634px;flex:none}
 
-.gh-months span{position:absolute;top:0;font-size:12px;line-height:18px;color:var(--muted);white-space:nowrap}
+.gh-months span{position:absolute;top:0;font-size:10px;line-height:16px;color:var(--muted);white-space:nowrap}
 
 .gh-grid{display:flex;gap:2px;margin-top:5px;width:634px;flex:none}
 
@@ -474,11 +483,11 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
 
 .gh-cell.empty{background:transparent}
 
-.gh-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.gh-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
 
 .gh-total{font-size:12px;color:var(--muted)}
 
-.gh-legend{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.gh-legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 
 .gh-legend .gh-cell{width:10px;height:10px;border-radius:2.5px}
 
@@ -893,6 +902,15 @@ a.social-btn:hover{background:var(--surface);color:var(--ink)}
 
   .gh-total,.gh-legend{font-size:14px}
 
+  /* Phones keep the Dec 3 measured values (see the GitHub comment
+     above): 12px labels, 16px footer gap. The heading gap on phones
+     is 42px via the section-rhythm block below. */
+  .gh-months{height:18px}
+
+  .gh-months span{font-size:12px;line-height:18px}
+
+  .gh-foot{margin-top:16px}
+
   .quote{padding:48px 20px}
 
   .quote p{font-size:21px}
@@ -933,10 +951,12 @@ a.social-btn:hover{background:var(--surface);color:var(--ink)}
    Gap BEFORE each divider (previous section's last content to the line):
    hero 73, Experience 77, Projects 67, GitHub 67, Skills 73, Blog 78,
    quote 74. Heading to first content: Experience 37, Projects 27,
-   GitHub 31 (to the month labels), Skills 39, Blog 44 — set via each
+   GitHub 24 (to the month labels), Skills 39, Blog 44 — set via each
    section's .sec-head margin-bottom (the following block's own top
    margin is smaller in every case, so the collapsed gap equals the
-   heading value exactly). Section padding-top = after-gap, section
+   heading value exactly). NOTE Dec 6, 2026: the Dec 3 "31" for GitHub
+   was a screenshot estimate — his live section uses space-y-6 = 24px
+   (measured precisely: heading bottom to graph top), so GitHub is 24. Section padding-top = after-gap, section
    padding-bottom = before-gap; the hero's bottom padding and the
    footer's top padding play the same roles at the two ends. */
 .hero{padding-bottom:73px}
@@ -959,7 +979,7 @@ footer{padding-top:48px}
 
 #work .sec-head{margin-bottom:27px}
 
-#github .sec-head{margin-bottom:31px}
+#github .sec-head{margin-bottom:24px}
 
 #skills .sec-head{margin-bottom:39px}
 

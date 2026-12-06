@@ -32,6 +32,15 @@ const FILES = {
   "Mohsin-Hossain-Resume.pdf.b64": "Mohsin-Hossain-Resume.pdf",
 };
 
+// Favicon binaries (Dec 6, 2026): same b64 mechanism, but the destination
+// is app/ — Next.js file conventions serve app/favicon.ico and
+// app/apple-icon.png as the tab icon and the Apple touch icon.
+// app/icon.svg is text and lives in the repo directly (no b64 needed).
+const APP_FILES = {
+  "apple-icon.png.b64": "app/apple-icon.png",
+  "favicon.ico.b64": "app/favicon.ico",
+};
+
 let restored = 0;
 for (const [src, dest] of Object.entries(FILES)) {
   const destPath = join(root, "public", dest);
@@ -41,5 +50,14 @@ for (const [src, dest] of Object.entries(FILES)) {
   writeFileSync(destPath, Buffer.from(b64, "base64"));
   restored++;
   console.log(`restored public/${dest}`);
+}
+for (const [src, dest] of Object.entries(APP_FILES)) {
+  const destPath = join(root, dest);
+  if (existsSync(destPath)) continue;
+  const b64 = readFileSync(join(root, "assets", src), "utf8").trim();
+  mkdirSync(dirname(destPath), { recursive: true });
+  writeFileSync(destPath, Buffer.from(b64, "base64"));
+  restored++;
+  console.log(`restored ${dest}`);
 }
 if (restored === 0) console.log("assets: all binary assets already present.");

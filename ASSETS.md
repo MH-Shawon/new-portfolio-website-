@@ -24,3 +24,10 @@ its SHA-256 is `c9cb813485d7c0f58d43a0252571a0167d85dfd7a6cce9a0862db6eec70f81bd
 | `projects/archiconnect-store-banner.png` | Store promo banner supplied by Shawon | Store detail hero |
 | `signature.png` | pen-handwritten "Mohsin Hossain" signature, transparent PNG | footer |
 | `Mohsin-Hossain-Resume.pdf` | Shawon's resume PDF | CV page download |
+| `apple-icon.png` (restored to `app/`) | navbar LogoMark dot grid on the blue gradient tile, 180×180 | Apple touch icon |
+| `favicon.ico` (restored to `app/`) | same dot-grid mark, 48/32/16px | browser tab icon (fallback) |
+
+`app/icon.svg` is the same dot-grid mark as text (no base64 needed) and is the
+primary tab icon in modern browsers. The `icons: { icon: "data:," }` override
+that suppressed the favicon was removed from `app/layout.tsx` on Dec 6, 2026
+so the file-convention icons take effect.

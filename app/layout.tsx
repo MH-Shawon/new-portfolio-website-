@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   title: "Md Mohsin Hossain — Full-Stack Developer",
   description:
     "Md. Mohsin Hossain — Full-Stack Developer building intuitive, reliable and scalable web applications with React, Next.js, TypeScript, Node.js and PostgreSQL.",
-  icons: { icon: "data:," },
 };
 
 export const viewport: Viewport = {
