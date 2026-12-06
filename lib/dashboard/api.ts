@@ -84,9 +84,9 @@ export async function getProject(id: string): Promise<DashboardProject> {
     const all = await listProjects();
     const found = all.find((p) => p.id === id);
     if (!found) throw new Error("Project not found");
-    return (await apiJson(
-      `/api/projects/${encodeURIComponent(found.slug)}`,
-    )) as DashboardProject;
+    // The admin list already carries the full project — do not re-fetch
+    // it from the public endpoint, which hides archived projects.
+    return found;
   }
   const found = loadDemoState().projects.find((p) => p.id === id);
   if (!found) throw new Error("Project not found");
@@ -172,9 +172,9 @@ export async function getPost(id: string): Promise<DashboardPost> {
     const all = await listPosts();
     const found = all.find((p) => p.id === id);
     if (!found) throw new Error("Post not found");
-    return (await apiJson(
-      `/api/blog/${encodeURIComponent(found.slug)}`,
-    )) as DashboardPost;
+    // The admin list already carries the full post — do not re-fetch
+    // it from the public endpoint, which hides drafts.
+    return found;
   }
   const found = loadDemoState().posts.find((p) => p.id === id);
   if (!found) throw new Error("Post not found");
