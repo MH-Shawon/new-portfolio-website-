@@ -432,49 +432,36 @@ a.social-pill:hover{background:var(--soft2);color:var(--ink)}
 
 .gh-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-/* Heatmap fixed at the reference's exact size, as measured on his
-   live site on a real phone (443px viewport, Dec 3, 2026): the graph
-   is 634px wide at every viewport — 53 week columns on a 12px pitch,
-   cells exactly 10×10px with exactly 2px gaps in both directions
-   (53 × 10px + 52 × 2px = 634px), 7 rows. It never shrinks, scales
-   or reflows: .gh-scroll clips the overflow on the right
-   (overflow:hidden, no scrollbar), so on a phone about 35 columns
-   show and the rest are cut off, exactly like his. Month labels sit
-   in a matching 634px strip above the grid, absolutely positioned
-   over their week's column at the same 12px pitch (set inline by
-   renderGithub) and clip with the graph; a stub label for a partial
-   first month is dropped there so labels never collide. Gaps match
-   his measurements: 40px from the "GitHub" heading to the month
-   labels, 16px from the last heatmap row to the contributions line.
-   Desktop fix (Dec 6, 2026, measured live): the 634px graph sat
-   left-aligned inside the 852px section while the contributions /
-   legend row stretched the full 852px — ~170px past the graph's
-   right edge on desktop. The whole section now lives in a 640px
-   .gh-inner column like his (~630px) and the hero (640px), so the
-   graph fills it and the footer row spans the column. Footer text
-   12px on desktop (his ~12px); 14px stays on phones.
-   Perfect pass (Dec 6, 2026, from his live SVG: viewBox 660×101,
-   cells 10×10 at 12.5 pitch, labels font-size 10, space-y-6 = 24px
-   heading-to-graph, space-y-3 = 12px graph-to-footer, legend
-   swatches 10×10 at 6px gaps, empty cell = GitHub's exact #EBEDF0
-   light / #262628 dark): desktop now uses 10px labels, 24px
-   heading gap, 12px footer gap, 6px legend gaps, exact gh0.
+/* Heatmap — parthoroy.com's graph fills his whole column on desktop,
+   so ours must fill the whole section too (Dec 6, 2026: Shawon sent
+   partho's desktop screenshot — "full width, mine is not"). The grid
+   is FLUID above 640px: 53 equal flex columns, cells 100% wide with
+   aspect-ratio 1/1, so the graph spans the section (cells ~14px at
+   852px, 2px gaps). Month labels are positioned by percentage of the
+   grid width (lib/github.ts), so they stay over their columns at any
+   width. On phones (≤640px) the grid stays FIXED at 634px — 53 week
+   columns on a 12px pitch, cells exactly 10×10px with 2px gaps
+   (53 × 10px + 52 × 2px = 634px), 7 rows — and .gh-scroll clips the
+   overflow on the right (overflow:hidden, no scrollbar), so about 35
+   columns show and the rest are cut off, exactly like his mobile
+   view (measured on his live site on a real phone, Dec 3, 2026).
+   Gaps match his live SVG: 24px heading-to-graph (space-y-6), 12px
+   graph-to-footer (space-y-3), labels font-size 10, legend swatches
+   10×10 at 6px gaps, empty cell GitHub's exact #EBEDF0 / #262628.
    Phones keep the Dec 3 measured values (12px labels, 16px footer
    gap, 14px footer text) via the ≤820px block below; the heading
    gap on phones is 42px via the section-rhythm block. */
-.gh-inner{max-width:640px}
-
 #github .sec-head{margin-bottom:24px}
 
-.gh-months{position:relative;height:16px;width:634px;flex:none}
+.gh-months{position:relative;height:16px;width:100%}
 
 .gh-months span{position:absolute;top:0;font-size:10px;line-height:16px;color:var(--muted);white-space:nowrap}
 
-.gh-grid{display:flex;gap:2px;margin-top:5px;width:634px;flex:none}
+.gh-grid{display:flex;gap:2px;margin-top:5px;width:100%}
 
-.gh-col{flex:none;width:10px;display:flex;flex-direction:column;gap:2px}
+.gh-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
 
-.gh-cell{width:10px;height:10px;border-radius:22%;background:var(--gh0);display:block;flex:none}
+.gh-cell{width:100%;height:auto;aspect-ratio:1/1;border-radius:2px;background:var(--gh0);display:block;flex:none}
 
 .gh-cell.l1{background:var(--gh1)}
 .gh-cell.l2{background:var(--gh2)}
@@ -896,8 +883,9 @@ a.social-btn:hover{background:var(--surface);color:var(--ink)}
 
   .footer-bottom{gap:6px}
 
-  /* GitHub heatmap stays fixed at 634px on phones too — .gh-scroll
-     clips it on the right, so nothing here resizes it. */
+  /* GitHub on tablets/phones (≤820px): footer text and gaps use the
+     Dec 3 phone values. The grid itself stays fluid here; only
+     ≤640px pins it to fixed 634px (see the rhythm block below). */
   .gh-foot{gap:8px}
 
   .gh-total,.gh-legend{font-size:14px}
@@ -994,6 +982,14 @@ footer{padding-top:48px}
   .quote{padding-top:60px;padding-bottom:56px}
   footer{padding-top:60px}
   #experience .sec-head,#work .sec-head,#github .sec-head,#skills .sec-head,#blog .sec-head{margin-bottom:42px}
+
+  /* GitHub heatmap stays fixed at 634px on phones — .gh-scroll
+     clips it on the right with no scrollbar (Dec 3, 2026 phone
+     measurements). Above 640px the grid is fluid. */
+  .gh-grid{width:634px}
+  .gh-col{flex:none;width:10px}
+  .gh-cell{width:10px;height:10px;aspect-ratio:auto}
+  .gh-months{width:634px}
 }
 @media print {
   @page{margin:14mm 13mm;size:A4}

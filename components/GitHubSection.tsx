@@ -8,8 +8,12 @@ import {
   fetchGithubDays,
 } from "@/lib/github";
 
-// Live GitHub contribution heatmap (spec §2.10, §3.4). Fixed 634px wide,
-// clipped on the right with no scrollbar; month labels use "Sept".
+// Live GitHub contribution heatmap (spec §2.10, §3.4). On desktop the
+// grid is FLUID: it fills the section width like partho's fills his
+// column (cells ~14px at 852px), with month labels positioned by
+// percentage so they stay over their columns at any width. On phones
+// (≤640px) the grid stays fixed at 634px and .gh-scroll clips it on
+// the right with no scrollbar, exactly like his mobile view.
 // Fetches the public contributions API; on any failure it falls back
 // to the embedded Dec 3, 2026 counts (276 contributions) with the
 // exact fallback note.
@@ -32,7 +36,6 @@ export default function GitHubSection() {
 
   return (
     <section className="section wrap" id="github">
-      <div className="gh-inner">
       <div className="sec-head">
         <h2>GitHub</h2>
         <a
@@ -51,7 +54,7 @@ export default function GitHubSection() {
         <div className="gh-months" id="ghMonths" aria-hidden="true">
           {!isPending &&
             heatmap.labels.map((l) => (
-              <span key={`${l.left}-${l.name}`} style={{ left: `${l.left}px` }}>
+              <span key={`${l.left}-${l.name}`} style={{ left: `${l.left}%` }}>
                 {l.name}
               </span>
             ))}
@@ -96,7 +99,6 @@ export default function GitHubSection() {
           2026.
         </p>
       )}
-      </div>
     </section>
   );
 }

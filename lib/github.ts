@@ -30,6 +30,10 @@ export function ghDateStr(d: Date): string {
 }
 
 export interface HeatmapLabel {
+  // left is a percentage of the grid width (0–100): the month starts at
+  // week `left%` of the columns. Percentages keep the labels aligned
+  // with their columns on the fluid desktop grid and on the fixed
+  // 634px phone grid alike.
   left: number;
   name: string;
 }
@@ -70,7 +74,7 @@ export function buildHeatmap(days: GithubDay[]): HeatmapData {
   }
   const labels = labelWeeks
     .filter((l, i) => i === labelWeeks.length - 1 || labelWeeks[i + 1].w - l.w >= 4)
-    .map((l) => ({ left: l.w * 12, name: l.name }));
+    .map((l) => ({ left: (l.w / weeks) * 100, name: l.name }));
 
   let total = 0;
   const columns: HeatmapCell[][] = [];
