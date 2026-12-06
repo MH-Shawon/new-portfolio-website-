@@ -98,13 +98,6 @@ export default function MeCvPage() {
                     </span>
                   </div>
                 </div>
-                {cv.fileUrl && (
-                  <p>
-                    <a href={cv.fileUrl} target="_blank" rel="noreferrer">
-                      Open current PDF ↗
-                    </a>
-                  </p>
-                )}
                 {!cv.fileUrl && (
                   <p className="me-muted">
                     Demo upload — file name saved, no PDF stored.
@@ -150,7 +143,6 @@ export default function MeCvPage() {
             </form>
           </div>
           <div className="me-cv-col">
-            <p className="me-cv-title">Preview</p>
             {previewSrc ? (
               <iframe
                 className="me-preview-frame"

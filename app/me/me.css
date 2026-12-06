@@ -75,16 +75,17 @@
 .me-form-actions{display:flex;gap:10px;align-items:center;margin-top:26px;flex-wrap:wrap}
 .me-form-actions .me-spacer{flex:1}
 /* CV page: half the width for the existing design (current CV + upload
-   form), half for the live PDF preview. */
-.me-cv-split{display:flex;gap:28px;align-items:flex-start}
+   form), half for the live PDF preview. The preview fills the same
+   height as the left column, starting at its top — no heading above it. */
+.me-cv-split{display:flex;gap:28px;align-items:stretch}
 .me-cv-col{flex:1;min-width:0}
-.me-cv-title{font-size:13px;font-weight:600;margin:0 0 8px}
-.me-preview-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.me-preview-empty{border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
+.me-preview-frame{display:block;width:100%;height:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.me-preview-empty{height:100%;border:1px dashed var(--line);border-radius:14px;padding:32px 20px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px}
 .me-preview-empty p{margin:0}
 @media (max-width: 900px){
   .me-cv-split{flex-direction:column}
   .me-preview-frame{height:560px}
+  .me-preview-empty{height:auto}
 }
 @media (max-width: 640px){
   .me-shell{flex-direction:column;padding:0 20px}
