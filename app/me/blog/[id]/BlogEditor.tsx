@@ -270,6 +270,7 @@ export default function MeBlogEditorPage({ id }: { id: string }) {
           <BlogPostView
             showBackLink={false}
             post={{
+              slug: form.slug,
               title: form.title,
               excerpt: form.excerpt ?? "",
               date: form.date ?? "",

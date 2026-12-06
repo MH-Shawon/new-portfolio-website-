@@ -35,7 +35,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
   return (
     <main>
-      <section className="blog-wrap" style={{ padding: "34px 20px 70px" }}>
+      <section className="wrap" style={{ padding: "34px 20px 70px" }}>
         <BlogPostView post={post} />
       </section>
     </main>
