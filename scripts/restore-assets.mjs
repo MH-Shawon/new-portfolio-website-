@@ -36,9 +36,13 @@ const FILES = {
 // is app/ — Next.js file conventions serve app/favicon.ico and
 // app/apple-icon.png as the tab icon and the Apple touch icon.
 // app/icon.svg is text and lives in the repo directly (no b64 needed).
+// OG image (Dec 7, 2026): app/opengraph-image.png is served by Next.js
+// as /opengraph-image.png and used as the og:image for link previews
+// (LinkedIn, Twitter, WhatsApp). Same b64 mechanism.
 const APP_FILES = {
   "apple-icon.png.b64": "app/apple-icon.png",
   "favicon.ico.b64": "app/favicon.ico",
+  "opengraph-image.png.b64": "app/opengraph-image.png",
 };
 
 let restored = 0;
