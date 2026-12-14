@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/services";
 import BlogListItem from "@/components/BlogListItem";
+import AutoRefresh from "@/components/AutoRefresh";
 
 // Blog reads the live backend (published posts only); the static file
 // is the fallback, and it is empty on purpose — the home Blog section
@@ -9,6 +10,7 @@ export default async function BlogSection() {
   const blogPosts = await getBlogPosts();
   return (
     <section className="section wrap" id="blog">
+      <AutoRefresh />
       <div className="sec-head">
         <h2>Blog</h2>
         <Link className="view-all" href="/blog">
