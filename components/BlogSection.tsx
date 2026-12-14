@@ -20,7 +20,7 @@ export default async function BlogSection() {
       </div>
       <div id="blogArea">
         {blogPosts.length ? (
-          blogPosts.map((post) => (
+          blogPosts.slice(0, 2).map((post) => (
             <BlogListItem key={post.slug} post={post} />
           ))
         ) : (

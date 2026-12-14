@@ -105,16 +105,18 @@ export async function getCertifications() {
 export async function getBlogPosts(): Promise<BlogPost[]> {
   const live = await apiGet<BlogPost[]>("/api/blog");
   if (live.status === "ok" && Array.isArray(live.data)) {
-    return live.data.map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.excerpt ?? undefined,
-      content: p.content ?? undefined,
-      coverImage: p.coverImage ?? undefined,
-      date: p.date ?? undefined,
-      readTime: p.readTime ?? undefined,
-      status: p.status,
-    }));
+    return live.data
+      .map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        excerpt: p.excerpt ?? undefined,
+        content: p.content ?? undefined,
+        coverImage: p.coverImage ?? undefined,
+        date: p.date ?? undefined,
+        readTime: p.readTime ?? undefined,
+        status: p.status,
+      }))
+      .sort((a, b) => Date.parse(b.date ?? "") - Date.parse(a.date ?? ""));
   }
   return delay(blogPosts);
 }
